@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="page-intro content-width">
+    <p class="eyebrow">TOPIC</p>
+    <h1>{{ .Title }}</h1>
+  </section>
+  <section class="content-width listing-section">
+    <div class="post-grid">
+      {{ range .Pages }}
+        {{ partial "post-card.html" . }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

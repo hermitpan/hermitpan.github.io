@@ -1,0 +1,33 @@
+baseURL = "https://hermitpan.github.io/"
+locale = "zh-Hans-CN"
+title = "Hermit Pan"
+defaultContentLanguage = "zh-cn"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 6
+
+[params]
+  description = "记录技术、阅读与日常。"
+  author = "Hermit Pan"
+
+[permalinks]
+  posts = "/posts/:slug/"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 3
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
