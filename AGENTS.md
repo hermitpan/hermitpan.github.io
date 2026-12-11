@@ -9,7 +9,7 @@
 | `hugo.toml` | 站点地址、菜单、分页、目录层级和文章固定链接 |
 | `content/posts/` | 五个知识系列及其文章 |
 | `content/categories/`、`content/tags/` | 分类和标签页面的名称、简介与顺序 |
-| `layouts/index.html` | 首页标题、寄语、知识地图和文章入口 |
+| `layouts/index.html` | 首页标题、寄语和文章入口 |
 | `layouts/_default/`、`layouts/partials/docs/` | 列表和阅读页模板、左侧系列导航、分类与搜索，以及右侧本文目录 |
 | `layouts/shortcodes/image.html` | 从当前文章目录读取配图的短代码 |
 | `static/css/main.css`、`static/js/docs-nav.js` | 站点样式、侧栏折叠和文章搜索 |

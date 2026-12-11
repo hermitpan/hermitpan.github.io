@@ -88,28 +88,12 @@ img { display: block; max-width: 100%; height: auto; }
 .diagram-link { display: flex; align-items: center; gap: 12px; padding-inline-start: 32px; color: #bacbdc; font-size: 11px; }
 .diagram-link::before { content: ""; height: 25px; border-inline-start: 1px dashed #79a1b9; }
 
-.knowledge { padding-top: 37px; }
 .home-posts { padding-block: 35px 64px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .section-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.025em; }
-.knowledge-list, .post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.knowledge-row, .post-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.knowledge-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 5px 12px;
-  padding: 15px 18px;
-  border-inline-start: 3px solid #389b88;
-}
-.knowledge-row:hover, .post-card:focus-within { border-color: #61958d; }
-.knowledge-row:nth-child(3) { border-inline-start-color: #517bbc; }
-.knowledge-row:nth-child(4) { border-inline-start-color: #ad762f; }
-.knowledge-label { color: var(--teal); font: 600 11px var(--mono); }
-.knowledge-row > span:not(.knowledge-arrow), .knowledge-row strong { grid-column: 1; }
-.knowledge-row strong { font-size: 16px; }
-.knowledge-detail { color: var(--muted); font-size: 13px; line-height: 1.6; }
-.knowledge-arrow { grid-column: 2; grid-row: 1 / 4; color: var(--teal); }
+.post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.post-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.post-card:focus-within { border-color: #61958d; }
 
 .post-card { display: flex; flex-direction: column; align-items: flex-start; padding: 19px; }
 .post-card h2 { margin: 12px 0 6px; font-size: 19px; line-height: 1.5; }
@@ -290,8 +274,7 @@ img { display: block; max-width: 100%; height: auto; }
   .content-width, .header-inner, .footer-inner, .docs-shell { width: calc(100% - 32px); }
   .header-inner { min-height: 58px; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 34px; gap: 26px; }
-  .knowledge-list, .post-grid, .term-list { grid-template-columns: minmax(0, 1fr); }
-  .knowledge { padding-top: 27px; }
+  .post-grid, .term-list { grid-template-columns: minmax(0, 1fr); }
   .home-posts { padding-block: 26px 44px; }
   .article { padding-block: 24px 46px; }
   .article-header { padding-block: 22px; }

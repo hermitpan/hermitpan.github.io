@@ -24,10 +24,6 @@ enableRobotsTXT = true
     url = "/"
     weight = 1
   [[menu.main]]
-    name = "知识地图"
-    url = "/#knowledge"
-    weight = 2
-  [[menu.main]]
     name = "文章"
     url = "/posts/"
     weight = 3

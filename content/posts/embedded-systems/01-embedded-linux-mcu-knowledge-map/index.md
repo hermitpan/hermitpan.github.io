@@ -15,6 +15,17 @@ toc: true
 
 {{< image src="system-map.svg" alt="Linux、MCU 与独立硬件保护的系统分工图" caption="Linux 负责应用与系统资源，MCU 执行周期性控制，硬件保护链处理关键关断。" >}}
 
+## 专题文章
+
+| 分类 | 专题 | 主要问题 |
+|---|---|---|
+| Linux 主板、BSP 与性能 | [Linux 主板规格与选型](../embedded-linux-board-selection/) · [Linux 启动与驱动移植](../linux-boot-and-driver-porting/) · [Linux 高性能调优总览](../linux-performance-tuning/) | T527、T153、RK3588、RK3506、STM32MP157 怎么选？如何从串口、设备树和驱动定位问题？如何压测吞吐与尾延迟？ |
+| MCU 与实时固件 | [MCU 芯片规格与选型](../mcu-chip-selection/) · [MCU 固件与实时控制](../mcu-firmware-real-time-control/) | HPM6E80、ESP32-C3/C6/S3、STM32F1/G4 各适合什么？怎样验证采样、PWM 和控制周期？ |
+| 板级接口与工业通信 | [板级接口与工业总线](../board-interfaces-and-industrial-buses/) · [DSP 与 MCU 外设能力总表](../dsp-mcu-peripheral-comparison/) | UART、I²C、SPI、RS-485、CAN FD、EtherCAT 分别在哪一层？如何定位掉线和超时？DSP 与 MCU 的外设怎么选？ |
+| 系统联调与验收 | [系统联调与项目案例](../embedded-system-integration/) | 怎样划分 Linux、MCU 与硬件保护的职责？怎样验证断线、重启和恢复？ |
+
+- 常用术语、原厂资料入口和原始对比表的规格修订见 [术语、参考资料与笔记校订](../embedded-glossary-and-references/)。
+
 ## 一、先建立系统分层
 
 | 层次 | 常见组成 | 关键问题 |

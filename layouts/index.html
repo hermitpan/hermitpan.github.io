@@ -1,6 +1,5 @@
 {{ define "main" }}
   {{ $embedded := site.GetPage "/posts/embedded-systems/01-embedded-linux-mcu-knowledge-map" }}
-  {{ $battery := site.GetPage "/posts/new-energy/02-battery-test-process" }}
   {{ $posts := site.GetPage "/posts" }}
   <section class="hero">
     <div class="hero-inner content-width">
@@ -22,28 +21,6 @@
           <div class="diagram-node"><span class="diagram-label">I/O</span><span>传感器 · 执行器</span></div>
         </div>
       </figure>
-    </div>
-  </section>
-
-  <section class="knowledge content-width" id="knowledge" aria-labelledby="knowledge-title">
-    <div class="section-heading">
-      <h2 id="knowledge-title">知识地图</h2>
-    </div>
-    {{ $topics := slice
-      (dict "label" "Linux / BSP" "title" "Linux 主板与 BSP" "detail" "选型、启动、设备树、驱动与性能" "href" (printf "%s#linux-bsp" $embedded.RelPermalink))
-      (dict "label" "MCU / RTOS" "title" "MCU 与实时固件" "detail" "定时器、ADC、DMA、PWM 与状态机" "href" (printf "%s#mcu-firmware" $embedded.RelPermalink))
-      (dict "label" "BUS / SYSTEM" "title" "接口与系统联调" "detail" "UART、CAN、EtherCAT 与故障恢复" "href" (printf "%s#interfaces" $embedded.RelPermalink))
-      (dict "label" "BATTERY / BMS" "title" "电池测试与数据分析" "detail" "样品、工步、采样、指标与报告" "href" $battery.RelPermalink)
-    }}
-    <div class="knowledge-list">
-      {{ range $topics }}
-        <a class="knowledge-row" href="{{ .href }}">
-          <span class="knowledge-label">{{ .label }}</span>
-          <strong>{{ .title }}</strong>
-          <span class="knowledge-detail">{{ .detail }}</span>
-          <span class="knowledge-arrow" aria-hidden="true">↗</span>
-        </a>
-      {{ end }}
     </div>
   </section>
 
