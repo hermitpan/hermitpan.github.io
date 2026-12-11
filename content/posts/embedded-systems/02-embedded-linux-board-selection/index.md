@@ -24,6 +24,67 @@ toc: true
 | NPU | 2 TOPS（INT8，核对 T527 子型号） | T153MX-BCX 公开规格未列；FET153-S 标为无 | 6 TOPS（INT8） | 无 | 无 |
 | 视频与采集 | H.265 最高 4K@60 解码；H.264 最高 4K@30 解码、4K@25 编码；另有 CSI | 集成 CSI、ISP；FET153-S 规格不含通用 VPU | H.265/VP9 最高 8K@60 解码，H.264 最高 8K@30 解码，AV1 最高 4K@60 解码；H.264/H.265 最高 8K@30 编码 | 无通用 VPU；软解能力以编码、码率、分辨率和负载实测 | 有摄像头接口与显示控制器；资料未列通用硬件视频编解码器 |
 
+## 1.1 CPU 能跑多快：A7、A55、A76
+
+选板时我通常先问：是某个线程来不及做完，还是整机并发量上不去？前者先看单线程耗时，后者才看多线程吞吐。GHz 是每秒时钟周期数，同一频率下各核心每个周期能完成的工作量会不同。不同 SoC 的频率上限、缓存、内存和散热也不同。RK3588 的八核里有四个 A76 和四个 A55，和 T527 的八个 A55 不能按核数等量看待。
+
+| CPU 核 | 架构与取舍 | 放到这几款板上怎么理解 |
+|---|---|---|
+| Cortex-A7 | 32 位 Armv7-A，顺序执行；Arm 的 Dhrystone 参考值为 **1.9 DMIPS/MHz** | RK3506、T153、STM32MP157。先验证采集、协议和轻量 HMI 在并发时能否留出余量，尤其是忙的那一个线程 |
+| Cortex-A55 | Armv8.2-A，顺序执行、偏能效 | T527 用八个 A55。飞凌 FET527N-C 的规格是 4×1.8 GHz + 4×1.4 GHz。RK3588 的 A55 适合常驻服务和可以并行分摊的任务 |
+| Cortex-A76 | Armv8.2-A，乱序执行、偏单核性能 | 以 Radxa ROCK 5B 为例，RK3588 的 A76 最高 2.4 GHz，A55 最高 1.8 GHz。较重的解析、压缩、编译和软件图像处理优先看 A76 上的单线程耗时 |
+
+[Arm Cortex-A 内核对比表](https://documentation-service.arm.com/static/6659aff18ad83c4754308694) · [Arm A7 的 DMIPS 参考值](https://documentation-service.arm.com/static/6893ad23e7f7ce6150e88d37#page=38) · [飞凌 FET527N-C 规格书](https://www.forlinx.com/activity/FET527N-C_Product_spec.pdf#page=1) · [Radxa ROCK 5B 规格](https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction)
+
+### RK3588：同一块板，先把两个核都放在 1.8 GHz
+
+sbc-bench 作者在同一台 RK3588 设备上，用同一个 Dhrystone 2.1 二进制分别跑两类核心，把 A76 也限制到 1.8 GHz。A55 约 **6,260 DMIPS**，A76 约 **14,538 DMIPS**，这项单线程整数测试约为 **2.32 倍**。Dhrystone 的工作集小，这个比值不能直接套到内存密集型程序。[sbc-bench 原始测试](https://github.com/ThomasKaiser/sbc-bench/blob/master/Benchmarking_some_benchmarks.md#dhrystone--dmips--dmipsmhz)
+
+再看板商 Turing 在 RK1（RK3588、32 GB、Ubuntu 24.04、风扇散热、`performance` governor）的测试。两簇的规格上限不同，A55 1.8 GHz、A76 2.4 GHz。下表为预热后跑三轮的中位结果，和上面的同频测试是两组数据。
+
+| RK1 实测项目 | 四颗 A55 | 四颗 A76 | 八核一起 |
+|---|---:|---:|---:|
+| Sysbench CPU 整数吞吐 | 1,453 events/s | 3,904 events/s | 5,299 events/s |
+| `llama-bench tg256` CPU 生成，Qwen2.5-7B-Instruct Q4_K_M | 1.49 token/s | 5.46 token/s | 3.85 token/s |
+
+同一台机器，开到八核后，整数吞吐比四大核提高约 36%，这次模型生成却降低约 30%。遇到多个线程共用内存或互相等待时，我会把线程数当成单独变量，在实际程序上测一遍。这里的 token/s 是 CPU 生成样例，不是 NPU 成绩。同一来源还记录了一个更贴近开发的数字：RK1 从 eMMC 构建 Linux 6.1 内核，约 **28–32 分钟**，耗时也受配置和存储影响。[Turing RK1 测试配置与原始数据](https://turingpi.com/rk3588-architecture-cpu-gpu-npu-memory/)
+
+### 其他板的数字：先看单位，再看出处
+
+| 板或芯片 | 可参考的数值 | 这是什么口径 |
+|---|---|---|
+| RK3506B，正点原子 ATK-DLRK3506B | **13,755 CoreMark** | 三核 Cortex-A7 板的社区提交样本，Linux 6.1.99 系列。[样本明细](https://17nas.com/cpu/rk3506b) |
+| T153，飞凌 OKT153-S2 | **19,923 CoreMark** | 四核 Cortex-A7 板的社区提交样本，Linux 5.10.198。[样本明细](https://17nas.com/cpu/allwinner-t153) |
+| T527 系列，飞凌产品介绍 | **约 36,700 DMIPS** | 板商标称的处理器指标，公开介绍未给出复现条件，不作为单核或板级实测值。[产品介绍](https://www.forlinx.com/news/1213.html) |
+| STM32MP157 A/C、D/F | 双 A7 分别为 **2,470 / 3,040 DMIPS** | ST 给出的 650 / 800 MHz 档位标称值，不含另外列出的 M4，也不是单核分数。[ST 产品资料，第 20 页](https://www.st.com/content/dam/is21/pdf/MC1_07_JackyLu_STM32_Industrial_Automation._V2.0_EN_reviewed.pdf#page=20) |
+
+两条 CoreMark 记录是各自板型的单份提交，公开资料不足以确认编译器、运行频率和散热条件一致，不能用它们推断 A7 单核的差距。CoreMark、Dhrystone 的 DMIPS、Geekbench 分数和 Sysbench 的 events/s 没有通用换算。上面引用的是公开样例和厂商指标，没有在本站自有板卡上复测。GPU、VPU、NPU 和实时协核也各自计量，不计入 Linux CPU 的跑分。
+
+### 到自己的板上，我会这样量
+
+先认核心与调频域，不照抄他人的 CPU 编号。若系统有 CPUFreq，`related_cpus` 列出共享一个策略的 CPU，`scaling_max_freq` 是当前设置的上限，单位是 kHz。压测时另记温度与频率，有 `cpuinfo_cur_freq` 时优先读硬件反馈。`scaling_cur_freq` 在不少驱动里只反映最近一次请求的频率。[Linux CPUFreq 文档](https://docs.kernel.org/admin-guide/pm/cpufreq.html)
+
+```sh
+lscpu -e
+for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+    [ -d "$policy" ] || continue
+    printf '\n%s\n' "$policy"
+    grep -H . "$policy"/related_cpus "$policy"/scaling_governor "$policy"/scaling_max_freq
+done
+sysbench --version
+```
+
+例如确认 RK3588 的 CPU 0–3 是 A55、4–7 是 A76 后，可以在测试板上先各跑一颗，再比较四颗 A76 与八核。这里固定 `--cpu-max-prime` 是为了让每轮做同样的事，这组参数不保证和公开 RK1 样例相同。[Sysbench CPU 测试源码](https://github.com/akopytov/sysbench/blob/master/src/tests/cpu/sb_cpu.c)
+
+```sh
+taskset -c 0 sysbench cpu --threads=1 --time=30 --cpu-max-prime=20000 run
+taskset -c 4 sysbench cpu --threads=1 --time=30 --cpu-max-prime=20000 run
+taskset -c 4-7 sysbench cpu --threads=4 --time=30 --cpu-max-prime=20000 run
+taskset -c 0-7 sysbench cpu --threads=8 --time=30 --cpu-max-prime=20000 run
+```
+
+每种配置预热后至少跑三次，抄中位 events/s，再用实际外壳和散热条件长跑业务，观察热稳态是否降频。HMI 记触控到画面响应的 P99，采集服务记每秒处理量和积压，控制任务记周期越限。跑分够高而业务仍超时，就用 [perf](../perf-performance-analysis/) 检查热点，或按 [周期抖动实测笔记](../periodic-jitter-measurement/) 重新定义测点。
+
 ## 2. 内存、网络与扩展
 
 | 项目 | T527 | T153 | RK3588 | RK3506 | STM32MP157 |
