@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" viewBox="0 0 780 330" role="img" aria-labelledby="title desc">
+  <title id="title">电池性能检测流程</title>
+  <desc id="desc">依次确定目标、准备样品、执行工步、核查数据、计算指标、审核归档。各阶段保留原始记录和版本信息。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#44627d"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="328" rx="14" fill="#f3f7fa" stroke="#c9d9e6"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#152338">
+    <text x="24" y="44" font-size="27" font-weight="700">电池性能检测流程</text>
+    <g fill="none" stroke="#44627d" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M225 121h43"/><path d="M489 121h43"/><path d="M653 162v32"/>
+      <path d="M553 238h-43"/><path d="M289 238h-43"/>
+    </g>
+    <g stroke="#a8c0d2" fill="#e7f0f7">
+      <rect x="24" y="80" width="200" height="80" rx="9"/>
+      <rect x="288" y="80" width="200" height="80" rx="9"/>
+      <rect x="552" y="80" width="200" height="80" rx="9"/>
+    </g>
+    <g stroke="#93c4ba" fill="#e4f4ef">
+      <rect x="552" y="198" width="200" height="80" rx="9"/>
+      <rect x="288" y="198" width="200" height="80" rx="9"/>
+      <rect x="24" y="198" width="200" height="80" rx="9"/>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="40" y="110">1. 确定目标</text>
+      <text x="304" y="110">2. 准备样品</text>
+      <text x="568" y="110">3. 执行工步</text>
+      <text x="568" y="228">4. 核查数据</text>
+      <text x="304" y="228">5. 计算指标</text>
+      <text x="40" y="228">6. 审核归档</text>
+    </g>
+    <g font-size="17" fill="#3b5369">
+      <text x="40" y="138">试验条件与判据</text>
+      <text x="304" y="138">测点、通道与校准</text>
+      <text x="568" y="138">采样与退出原因</text>
+      <text x="568" y="256">时序、缺样与异常</text>
+      <text x="304" y="256">容量、能量与内阻</text>
+      <text x="40" y="256">原始数据与报告</text>
+    </g>
+    <text x="24" y="309" fill="#3b5369" font-size="16">追溯记录：样品编号 · 配方版本 · 校准标识 · 原始数据</text>
+  </g>
+</svg>

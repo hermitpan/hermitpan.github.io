@@ -10,7 +10,16 @@
 
 ## 写文章
 
-在 content/posts/ 下新建 Markdown 文件，或复制 content/posts/hello-world.md。修改标题、日期、摘要和正文，并将 draft 设为 false 后发布。
+每篇文章在 `content/posts/` 下有自己的目录。正文写在 `index.md`，配图放在同目录的 `images/`，其他附件可按用途放在文章目录内。
+
+```text
+content/posts/文章目录/
+  index.md
+  images/
+    overview.svg
+```
+
+在正文中用 `{{< image src="overview.svg" alt="示意图说明" caption="图注" >}}` 引用配图。修改标题、日期和摘要后，将 `draft` 设为 `false` 即可发布。保留已发布文章的 `slug` 可维持原有链接。
 
 ## GitHub Pages
 

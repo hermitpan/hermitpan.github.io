@@ -1,35 +1,63 @@
 {{ define "main" }}
+  {{ $embedded := site.GetPage "/posts/01-embedded-linux-mcu-knowledge-map" }}
+  {{ $battery := site.GetPage "/posts/02-battery-test-process" }}
+  {{ $posts := site.GetPage "/posts" }}
   <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL NOTES & IDEAS</p>
-      <h1>你好，<span>世界。</span></h1>
-      <p class="hero-description">我是 Hermit Pan。这里是一个慢慢生长的角落，记录技术、阅读与日常。</p>
-      <a class="hero-link" href="{{ "posts/" | relURL }}">逛逛文章 <span aria-hidden="true">↗</span></a>
+    <div class="hero-inner content-width">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> EMBEDDED SYSTEMS</p>
+        <h1>嵌入式 Linux<br><span>与 MCU</span></h1>
+        <p>从 Linux 启动与驱动、MCU 实时控制，到工业通信与电池测试的工程笔记。</p>
+        <div class="hero-actions">
+          <a class="hero-link" href="{{ $embedded.RelPermalink }}">阅读知识体系 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="{{ $posts.RelPermalink }}">浏览文章 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="system-diagram">
+        <figcaption><span>Linux 与 MCU 协作</span><span class="diagram-caption-extra">SYSTEM OVERVIEW</span></figcaption>
+        <div class="diagram-layers">
+          <div class="diagram-node"><span class="diagram-label">LINUX</span><span>界面 · 日志 · 网络</span></div>
+          <div class="diagram-link">命令与遥测</div>
+          <div class="diagram-node diagram-node-control"><span class="diagram-label">MCU</span><span>定时采样 · 本地控制</span></div>
+          <div class="diagram-link">采样与驱动</div>
+          <div class="diagram-node"><span class="diagram-label">I/O</span><span>传感器 · 执行器</span></div>
+        </div>
+      </figure>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="sun"></div>
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="hero-note"><span>随手记下</span><strong>一些想法</strong></div>
-      <span class="spark spark-one">✳</span>
-      <span class="spark spark-two">✦</span>
-    </div>
-    <div class="hero-index"><span>01</span><span class="index-line"></span><span>开始阅读</span></div>
   </section>
 
-  <section class="home-posts content-width">
+  <section class="knowledge content-width" id="knowledge" aria-labelledby="knowledge-title">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">THE JOURNAL</p>
-        <h2>最近的文章</h2>
-      </div>
-      <a class="text-link" href="{{ "posts/" | relURL }}">全部文章 <span aria-hidden="true">→</span></a>
+      <h2 id="knowledge-title">知识地图</h2>
+    </div>
+    {{ $topics := slice
+      (dict "label" "Linux / BSP" "title" "Linux 主板与 BSP" "detail" "选型、启动、设备树、驱动与性能" "href" (printf "%s#linux-bsp" $embedded.RelPermalink))
+      (dict "label" "MCU / RTOS" "title" "MCU 与实时固件" "detail" "定时器、ADC、DMA、PWM 与状态机" "href" (printf "%s#mcu-firmware" $embedded.RelPermalink))
+      (dict "label" "BUS / SYSTEM" "title" "接口与系统联调" "detail" "UART、CAN、EtherCAT 与故障恢复" "href" (printf "%s#interfaces" $embedded.RelPermalink))
+      (dict "label" "BATTERY / BMS" "title" "电池测试与数据分析" "detail" "样品、工步、采样、指标与报告" "href" $battery.RelPermalink)
+    }}
+    <div class="knowledge-list">
+      {{ range $topics }}
+        <a class="knowledge-row" href="{{ .href }}">
+          <span class="knowledge-label">{{ .label }}</span>
+          <strong>{{ .title }}</strong>
+          <span class="knowledge-detail">{{ .detail }}</span>
+          <span class="knowledge-arrow" aria-hidden="true">↗</span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="home-posts content-width" aria-labelledby="home-posts-title">
+    <div class="section-heading">
+      <h2 id="home-posts-title">文章</h2>
+      <a class="text-link" href="{{ $posts.RelPermalink }}">全部文章 <span aria-hidden="true">→</span></a>
     </div>
     <div class="post-grid">
-      {{ range first 3 (where .Site.RegularPages "Section" "posts") }}
+      {{ range first 4 $posts.RegularPages }}
         {{ partial "post-card.html" . }}
       {{ else }}
-        <p class="empty-state">还没有文章，第一篇很快就会出现。</p>
+        <p class="empty-state">文章正在整理中。</p>
       {{ end }}
     </div>
   </section>

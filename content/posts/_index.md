@@ -1,4 +1,4 @@
 ---
 title: "文章"
-description: "最近写下的内容"
+description: "嵌入式 Linux、MCU 固件、系统联调与电池测试。"
 ---

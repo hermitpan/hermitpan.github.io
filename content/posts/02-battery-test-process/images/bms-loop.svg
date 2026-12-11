@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='310' viewBox='0 0 840 310' role='img' aria-labelledby='title desc'>
+  <title id='title'>BMS 采集、决策与执行</title>
+  <desc id='desc'>从采样到估算与保护，再到开关、均衡和通信，并将反馈送回判定。</desc>
+  <defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L7 4L0 8Z' fill='#31647a'/></marker></defs>
+  <rect x='1' y='1' width='838' height='308' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>BMS 采集、决策与执行</text>
+    <g stroke='#31647a' stroke-width='2.2' fill='none' marker-end='url(#arrow)'>
+      <path d='M241 141H318'/><path d='M518 141H595'/><path d='M698 190v51H142v-51'/>
+    </g>
+    <rect x='44' y='94' width='196' height='92' rx='12' fill='#dff3eb' stroke='#9ccabb'/>
+    <rect x='321' y='94' width='196' height='92' rx='12' fill='#e1edfa' stroke='#a2bcdb'/>
+    <rect x='598' y='94' width='196' height='92' rx='12' fill='#fbefd9' stroke='#dab57e'/>
+    <g text-anchor='middle'>
+      <g font-size='19' font-weight='700'><text x='142' y='131'>采集</text><text x='419' y='131'>估算与判定</text><text x='696' y='131'>执行与通信</text></g>
+      <g font-size='14' fill='#435c73'><text x='142' y='158'>单体电压 · 电流 · 温度</text><text x='419' y='158'>SOC · 保护 · 功率限值</text><text x='696' y='158'>开关 · 均衡 · 上报限值</text></g>
+      <text x='420' y='267' font-size='15' fill='#435c73'>读回电气状态、开关反馈及外部设备响应</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 345" role="img" aria-labelledby="title desc">
+  <title id="title">嵌入式 Linux 与 MCU 系统分工</title>
+  <desc id="desc">Linux 通过片内或板间链路与 MCU 交换命令和遥测。MCU 驱动执行机构并读取反馈，独立硬件保护可直接关断输出。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#486581"/>
+    </marker>
+    <marker id="stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a52638"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="343" rx="18" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="430" y="49" font-size="25" font-weight="700">Linux、MCU 与硬件保护的职责</text>
+    <g stroke-width="2">
+      <rect x="32" y="96" width="226" height="99" rx="12" fill="#e3f2ff" stroke="#6aa4d1"/>
+      <rect x="317" y="96" width="226" height="99" rx="12" fill="#e1f5ec" stroke="#64a78d"/>
+      <rect x="602" y="96" width="226" height="99" rx="12" fill="#fff1d8" stroke="#c99340"/>
+      <rect x="273" y="244" width="314" height="70" rx="12" fill="#ffebee" stroke="#cb6976"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="145" y="134">Linux 应用</text>
+      <text x="430" y="134">实时协核 / 独立 MCU</text>
+      <text x="715" y="134">传感器 / 执行机构</text>
+      <text x="430" y="273">独立硬件保护 / 联锁</text>
+    </g>
+    <g fill="#334e68" font-size="15">
+      <text x="145" y="167">HMI、联网、日志、推理</text>
+      <text x="430" y="167">采样、闭环、周期 IO</text>
+      <text x="715" y="167">ADC 输入、PWM、驱动使能</text>
+      <text x="430" y="297">不依赖 Linux 应用调度</text>
+      <text x="288" y="223">RPMsg 或板间总线</text>
+      <text x="573" y="223">控制与反馈</text>
+    </g>
+    <text x="677" y="301" fill="#912736" font-size="15">直接关断</text>
+  </g>
+  <g stroke="#486581" stroke-width="2" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M266 147 H309"/>
+    <path d="M551 147 H594"/>
+  </g>
+  <path d="M595 277 H715 V204" stroke="#a52638" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#stop)"/>
+</svg>

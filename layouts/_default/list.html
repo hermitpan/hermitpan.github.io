@@ -1,6 +1,5 @@
 {{ define "main" }}
   <section class="page-intro content-width">
-    <p class="eyebrow">THE JOURNAL</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </section>
@@ -12,7 +11,7 @@
         <p class="empty-state">还没有文章，第一篇很快就会出现。</p>
       {{ end }}
     </div>
-    {{ if .Paginator.HasPrev }}<a class="text-link pagination-link" href="{{ .Paginator.Prev.URL }}">← 更新的文章</a>{{ end }}
-    {{ if .Paginator.HasNext }}<a class="text-link pagination-link" href="{{ .Paginator.Next.URL }}">更早的文章 →</a>{{ end }}
+    {{ if .Paginator.HasPrev }}<a class="text-link pagination-link" href="{{ .Paginator.Prev.URL }}">← 上一页</a>{{ end }}
+    {{ if .Paginator.HasNext }}<a class="text-link pagination-link" href="{{ .Paginator.Next.URL }}">下一页 →</a>{{ end }}
   </section>
 {{ end }}

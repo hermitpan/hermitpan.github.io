@@ -1,14 +1,18 @@
 baseURL = "https://hermitpan.github.io/"
 locale = "zh-Hans-CN"
-title = "Hermit Pan"
+title = "Hermit Pan · 嵌入式系统笔记"
 defaultContentLanguage = "zh-cn"
 enableRobotsTXT = true
 
 [pagination]
   pagerSize = 6
 
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
 [params]
-  description = "记录技术、阅读与日常。"
+  description = "围绕嵌入式 Linux、MCU 实时控制、板级通信与电池测试的工程笔记。"
   author = "Hermit Pan"
 
 [permalinks]
@@ -20,13 +24,17 @@ enableRobotsTXT = true
     url = "/"
     weight = 1
   [[menu.main]]
+    name = "知识地图"
+    url = "/#knowledge"
+    weight = 2
+  [[menu.main]]
     name = "文章"
     url = "/posts/"
-    weight = 2
+    weight = 3
   [[menu.main]]
     name = "关于"
     url = "/about/"
-    weight = 3
+    weight = 4
 
 [caches]
   [caches.images]

@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='360' viewBox='0 0 840 360' role='img' aria-labelledby='title desc'>
+  <title id='title'>放电脉冲与电压响应</title>
+  <desc id='desc'>电流从零降至负值，电压迅速下降后继续缓变。卸载后电压逐步恢复，内阻按规定延时读取。</desc>
+  <rect x='1' y='1' width='838' height='358' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='41' font-size='24' font-weight='700'>放电脉冲与电压响应</text>
+    <rect x='126' y='78' width='646' height='225' fill='white'/><rect x='267' y='78' width='307' height='225' fill='#e8f3fd'/>
+    <g stroke='#b8c6d4' fill='none'><path d='M126 78v225h646'/><path d='M126 174h646'/></g>
+    <g stroke='#859aaf' stroke-dasharray='5 5'><path d='M267 78V303'/><path d='M574 78V303'/><path d='M327 78V303'/></g>
+    <g font-size='15' fill='#435c73' text-anchor='middle'><text x='195' y='70'>加载前静置</text><text x='420' y='70'>放电脉冲</text><text x='671' y='70'>卸载恢复</text></g>
+    <g font-size='16' font-weight='700'><text x='37' y='117' fill='#187a65'>电流 A</text><text x='37' y='222' fill='#245a9a'>电压 V</text></g>
+    <path d='M128 104H267V147H574V104H770' fill='none' stroke='#187a65' stroke-width='3.5'/>
+    <path d='M128 205H267V243C319 252 398 267 574 275V235C629 219 693 211 771 209' fill='none' stroke='#245a9a' stroke-width='3.5'/>
+    <circle cx='258' cy='205' r='4.5' fill='#245a9a'/><circle cx='327' cy='253' r='4.5' fill='#245a9a'/><circle cx='568' cy='275' r='4.5' fill='#245a9a'/>
+    <g font-size='14' fill='#245a9a'><text x='153' y='228'>加载前参考</text><text x='338' y='237'>规定延时读数</text><text x='474' y='295'>较晚读数</text></g>
+    <text x='772' y='328' text-anchor='end' font-size='15' fill='#435c73'>时间 →</text>
+  </g>
+</svg>

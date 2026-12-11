@@ -1,0 +1,12 @@
+{{ $resource := .Page.Resources.GetMatch (printf "images/%s" (.Get "src")) }}
+{{ with $resource }}
+  <figure class="article-figure">
+    <img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" loading="lazy" decoding="async">
+    <figcaption>
+      {{ with $.Get "caption" }}<span>{{ . }}</span>{{ end }}
+      <a href="{{ .RelPermalink }}" aria-label="查看原图：{{ $.Get "alt" }}">查看原图 <span aria-hidden="true">↗</span></a>
+    </figcaption>
+  </figure>
+{{ else }}
+  {{ errorf "%s: missing article image %q" .Position (.Get "src") }}
+{{ end }}

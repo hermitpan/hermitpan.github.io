@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 304" role="img" aria-labelledby="title desc">
+  <title id="title">MCU 周期采样与 PWM 更新</title>
+  <desc id="desc">定时器触发 ADC，ADC 结果经 DMA 或中断交给控制计算，PWM 比较值在约定边界生效。比较器或驱动故障信号可直接关断输出。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#486581"/>
+    </marker>
+    <marker id="stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a52638"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="302" rx="18" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="430" y="48" font-size="25" font-weight="700">采样、计算、输出与关断</text>
+    <g stroke-width="2">
+      <rect x="32" y="91" width="166" height="86" rx="12" fill="#e3f2ff" stroke="#6aa4d1"/>
+      <rect x="242" y="91" width="166" height="86" rx="12" fill="#e3f2ff" stroke="#6aa4d1"/>
+      <rect x="452" y="91" width="166" height="86" rx="12" fill="#e1f5ec" stroke="#64a78d"/>
+      <rect x="662" y="91" width="166" height="86" rx="12" fill="#fff1d8" stroke="#c99340"/>
+      <rect x="212" y="221" width="330" height="49" rx="12" fill="#ffebee" stroke="#cb6976"/>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="115" y="126">定时器</text>
+      <text x="325" y="126">ADC / DMA</text>
+      <text x="535" y="126">控制计算</text>
+      <text x="745" y="126">PWM 输出</text>
+      <text x="377" y="252">硬件比较器 / 驱动故障</text>
+    </g>
+    <g fill="#334e68" font-size="14">
+      <text x="115" y="153">在指定相位触发</text>
+      <text x="325" y="153">提交有效采样</text>
+      <text x="535" y="153">校准、运算、限幅</text>
+      <text x="745" y="153">在更新点生效</text>
+    </g>
+    <text x="632" y="233" fill="#912736" font-size="15">独立关断路径</text>
+  </g>
+  <g stroke="#486581" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M205 134 H235"/>
+    <path d="M415 134 H445"/>
+    <path d="M625 134 H655"/>
+  </g>
+  <path d="M550 245 H745 V184" stroke="#a52638" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#stop)"/>
+</svg>
