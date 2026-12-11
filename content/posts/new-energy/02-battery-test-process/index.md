@@ -113,6 +113,11 @@ OCV–SOC 需要在规定 SOC 步进后充分静置，并记录温度及充、�
 
 如果由 Linux 主机下发配方并记录数据，建议将下发、设备确认和实测的时间分别保存，便于回溯事件。设备之间的职责与联调方式可参阅[嵌入式 Linux 与 MCU 知识体系](../embedded-linux-mcu-knowledge-map/#interfaces)。
 
+## 延伸阅读
+
+- [新能源专题导读](../energy-storage-study-guide/)汇总各专题和学习顺序。
+- [电池检测方法与数据分析](../battery-test-data-analysis/)包含不等间隔采样的 Ah、Wh 积分及 DCIR 算例。
+
 ---
 
 本文参考《新能源知识体系》中的电池检测、充放电和系统联调专题。BMS、CC-CV 及放电脉冲图来自该资料。

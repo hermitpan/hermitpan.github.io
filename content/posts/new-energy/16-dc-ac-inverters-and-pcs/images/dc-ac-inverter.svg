@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='355' viewBox='0 0 840 355' role='img' aria-labelledby='title desc'>
+  <title id='title'>单相逆变功率链与测点</title>
+  <desc id='desc'>直流母线经单相全桥生成高频 PWM 波，滤波级衰减开关分量后，输出交流基波至负载或电网；示意标记母线电压、桥臂差模电压和交流端测量。</desc>
+  <defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L7 4L0 8Z' fill='#245a9a'/></marker></defs>
+  <rect x='1' y='1' width='838' height='353' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>单相逆变功率链与测点</text>
+    <g stroke='#245a9a' stroke-width='2.2' marker-end='url(#arrow)' fill='none'><path d='M196 118h41'/><path d='M399 118h41'/><path d='M604 118h41'/></g>
+    <g stroke='#a2bcdb' fill='#e1edfa'><rect x='34' y='83' width='160' height='70' rx='10'/><rect x='240' y='83' width='157' height='70' rx='10'/></g>
+    <rect x='443' y='83' width='159' height='70' rx='10' fill='#fbefd9' stroke='#dab57e'/>
+    <rect x='648' y='83' width='158' height='70' rx='10' fill='#dff3eb' stroke='#9ccabb'/>
+    <g font-size='17' font-weight='700' text-anchor='middle'>
+      <text x='114' y='112'>直流母线</text><text x='318' y='112'>单相全桥</text><text x='522' y='112'>LC / LCL 滤波</text><text x='727' y='112'>交流端口</text>
+    </g>
+    <g font-size='13' text-anchor='middle' fill='#435c73'>
+      <text x='114' y='135'>电容与电压采样</text><text x='318' y='135'>两个 PWM 桥臂</text><text x='522' y='135'>衰减开关频率分量</text><text x='727' y='135'>负载或电网</text>
+    </g>
+    <g stroke='#a8b9ca' fill='none' stroke-dasharray='4 4'><path d='M114 155v42'/><path d='M421 119v78'/><path d='M727 155v42'/></g>
+    <g fill='white' stroke='#cfdae7'><rect x='34' y='197' width='160' height='97' rx='10'/><rect x='303' y='197' width='235' height='97' rx='10'/><rect x='648' y='197' width='158' height='97' rx='10'/></g>
+    <g fill='none' stroke='#a8b9ca' stroke-dasharray='4 3'><path d='M316 247h209'/><path d='M660 247h134'/></g>
+    <path d='M48 247h132' fill='none' stroke='#245a9a' stroke-width='2.6'/>
+    <path d='M316 247h10v-20h15v20h6v-20h23v20h6v-20h15v20h27v20h13v-20h7v20h25v-20h6v20h15v-20h41' fill='none' stroke='#245a9a' stroke-width='2.6'/>
+    <path d='M661 247C683 217 705 217 727 247S771 277 793 247' fill='none' stroke='#187a65' stroke-width='2.6'/>
+    <g font-size='14' text-anchor='middle' fill='#435c73'><text x='114' y='282'>母线电压</text><text x='421' y='282'>桥输出差模 PWM</text><text x='727' y='282'>交流基波</text></g>
+    <text x='26' y='327' font-size='14' fill='#435c73'>桥输出示例采用三种差模电平，波形用于对应测点，时间和幅值为示意。</text>
+  </g>
+</svg>

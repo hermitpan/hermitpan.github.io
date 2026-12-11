@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='840' height='370' viewBox='0 0 840 370' role='img' aria-labelledby='title desc'>
+  <title id='title'>同步 Buck 的两种电感电流路径</title>
+  <desc id='desc'>上管导通时电流由输入经上管流向输出，电感电流上升。下管续流时电流由地侧经下管流向输出，电感电流下降。</desc>
+  <defs>
+    <marker id='up' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0L7 3.5L0 7Z' fill='#245a9a'/></marker>
+    <marker id='down' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0L7 3.5L0 7Z' fill='#187a65'/></marker>
+    <g id='circuit' fill='none' stroke='#71859a' stroke-width='2'>
+      <path d='M85 125H116M85 258H337M154 125H176V187H191M135 237V258M135 176H176M135 176V201M265 187H337V210M337 230V258'/>
+      <path d='M191 187q9-25 18 0q9-25 18 0q9-25 18 0q9-25 20 0'/>
+      <path d='M326 210h22M326 230h22'/>
+      <rect x='116' y='111' width='38' height='28' rx='5' fill='#f6f9fc'/><rect x='117' y='201' width='36' height='36' rx='5' fill='#f6f9fc'/>
+      <circle cx='176' cy='176' r='3.4' fill='#71859a'/><circle cx='337' cy='187' r='3.4' fill='#71859a'/>
+    </g>
+    <g id='labels' font-size='13' fill='#435c73' text-anchor='middle'>
+      <text x='89' y='113'>Vin</text><text x='137' y='130'>QH</text><text x='135' y='224'>QL</text><text x='171' y='167'>SW</text>
+      <text x='226' y='168'>L</text><text x='337' y='175'>Vout</text><text x='303' y='224'>Cout</text><text x='90' y='278'>GND</text>
+    </g>
+  </defs>
+  <rect x='1' y='1' width='838' height='368' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>同步 Buck 的两种电感电流路径</text>
+    <rect x='28' y='64' width='376' height='259' rx='12' fill='white' stroke='#a2bcdb'/><rect x='436' y='64' width='376' height='259' rx='12' fill='white' stroke='#9ccabb'/>
+    <g font-size='17' font-weight='700'><text x='49' y='94' fill='#245a9a'>上管 QH 导通</text><text x='457' y='94' fill='#17624f'>下管 QL 续流</text></g>
+    <use xlink:href='#circuit'/><use xlink:href='#circuit' x='408'/>
+    <g fill='none' stroke-width='2.5'>
+      <path d='M82 140H166V189' stroke='#245a9a' marker-end='url(#up)'/><path d='M180 199H315' stroke='#245a9a' marker-end='url(#up)'/>
+      <path d='M501 248H532V177' stroke='#187a65' marker-end='url(#down)'/><path d='M550 199H723' stroke='#187a65' marker-end='url(#down)'/>
+    </g>
+    <use xlink:href='#labels'/><use xlink:href='#labels' x='408'/>
+    <g font-size='15' text-anchor='middle'><text x='216' y='306' fill='#245a9a'>电感电压约 Vin − Vout，电流上升</text><text x='624' y='306' fill='#17624f'>电感电压约 −Vout，电流下降</text></g>
+    <text x='26' y='346' font-size='14' fill='#435c73'>电流箭头示意连续导通时的两个状态，输出负载并接在 Vout 与 GND 之间。</text>
+  </g>
+</svg>

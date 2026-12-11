@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='405' viewBox='0 0 840 405' role='img' aria-labelledby='title desc'>
+  <title id='title'>四种交流波形对比</title>
+  <desc id='desc'>四张小图对比正弦波、带正负电平的矩形波、三角波与包含零电平的三级阶梯波。</desc>
+  <rect x='1' y='1' width='838' height='403' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>四种瞬时波形对比</text>
+    <g fill='white' stroke='#cfdae7'>
+      <rect x='27' y='65' width='378' height='142' rx='12'/><rect x='435' y='65' width='378' height='142' rx='12'/>
+      <rect x='27' y='221' width='378' height='142' rx='12'/><rect x='435' y='221' width='378' height='142' rx='12'/>
+    </g>
+    <g font-size='16' font-weight='700'><text x='47' y='93'>正弦波</text><text x='455' y='93'>双极性矩形波</text><text x='47' y='249'>三角波</text><text x='455' y='249'>三级阶梯波</text></g>
+    <g stroke='#aebfd0' stroke-dasharray='4 4'><path d='M54 151h322M462 151h322M54 307h322M462 307h322'/></g>
+    <g stroke='#245a9a' stroke-width='3' stroke-linejoin='round' fill='none'>
+      <path d='M57 151C83 107 109 107 135 151S187 195 213 151 265 107 291 151 343 195 369 151'/>
+      <path d='M465 122H543V180H621V122H699V180H777'/>
+      <path d='M57 307l39-29 78 58 78-58 78 58 39-29'/>
+      <path d='M465 307h20v-29h39v29h39v29h39v-29h39v-29h39v29h39v29h39v-29h19'/>
+    </g>
+    <text x='27' y='387' font-size='14' fill='#435c73'>虚线是零电平。横轴为时间，纵轴为瞬时电压，图中幅值归一化。</text>
+  </g>
+</svg>

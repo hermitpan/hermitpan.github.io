@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='350' viewBox='0 0 840 350' role='img' aria-labelledby='title desc'>
+  <title id='title'>正电压双向直流源载的两个象限</title>
+  <desc id='desc'>横轴为电压、纵轴为电流。右上第一象限输出正电流，右下第四象限吸收负电流。</desc>
+  <defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L7 4L0 8Z' fill='#50657b'/></marker></defs>
+  <rect x='1' y='1' width='838' height='348' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>正电压双向直流源载的两个象限</text>
+    <rect x='224' y='83' width='534' height='198' fill='#edf0f5'/>
+    <rect x='420' y='83' width='338' height='99' fill='#dff3eb'/><rect x='420' y='182' width='338' height='99' fill='#e1edfa'/>
+    <g fill='none' stroke='#50657b' stroke-width='1.8' marker-end='url(#arrow)'><path d='M223 182H772'/><path d='M420 284V70'/></g>
+    <g font-size='15' fill='#435c73'><text x='782' y='187'>V</text><text x='428' y='76'>I</text><text x='406' y='200'>0</text><text x='255' y='164'>负电压区域</text></g>
+    <g font-size='18' font-weight='700'><text x='455' y='122' fill='#17624f'>第一象限 · 供电</text><text x='455' y='222' fill='#245a9a'>第四象限 · 吸收</text></g>
+    <g font-size='15' fill='#435c73'><text x='455' y='150'>V &gt; 0，I &gt; 0，仪器向 DUT 送电</text><text x='455' y='250'>V &gt; 0，I &lt; 0，仪器吸收 DUT 输出</text></g>
+    <text x='26' y='323' font-size='14' fill='#435c73'>图示用于定义方向，具体工作范围查看设备的电压、电流与功率包络。</text>
+  </g>
+</svg>
