@@ -23,7 +23,7 @@
 | 新能源体系 | `new-energy/` |
 | 编译环境及语言系列 | `build-and-languages/` |
 | 测试工具系列 | `test-tools/` |
-| 生活杂感系列 | `life-notes/` |
+| DIY项目集合 | `life-notes/` |
 
 - 系列的 `_index.md` 定义名称、简介和顺序。每篇文章在系列下单独建目录，正文用 `index.md`，配图放在同级 `images/`，其他附件也随文存放。
 - 参考邻近文章填写 `title`、`date`、`draft`、`slug`、`weight`、`description`、`summary`、`categories`、`tags` 和 `toc`。`weight` 控制排序，目录归属决定系列，`categories` 支持跨系列分类。

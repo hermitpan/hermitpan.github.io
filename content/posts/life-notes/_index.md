@@ -1,5 +1,5 @@
 ---
-title: "生活杂感系列"
-description: "日常记录与随笔。"
+title: "DIY项目集合"
+description: "记录 DIY 项目的设计、制作、调试与经验总结。"
 weight: 50
 ---
