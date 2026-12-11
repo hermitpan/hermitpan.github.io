@@ -32,7 +32,7 @@ content/posts/
 | 测试工具系列 | `test-tools/` |
 | 生活杂感系列 | `life-notes/` |
 
-系列的 `_index.md` 定义名称、简介和顺序。文章所在目录决定其系列，阅读页右栏自动列出同系列文章。文章的 `categories` 可填写多个分类，例如 `categories: ["嵌入式系统", "Linux", "MCU"]`。侧栏搜索匹配标题、摘要、系列、分类和 `tags` 标签。
+系列的 `_index.md` 定义名称、简介和顺序。文章所在目录决定其系列，可在阅读页左侧的「知识系列」切换文章，右侧的「本文目录」用于跳转章节。文章的 `categories` 可填写多个分类，例如 `categories: ["嵌入式系统", "Linux", "MCU"]`。侧栏搜索匹配标题、摘要、系列、分类和 `tags` 标签。
 
 ## GitHub Pages
 

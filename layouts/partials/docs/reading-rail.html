@@ -1,36 +1,6 @@
-{{ $page := . }}
-{{ $showToc := and .Params.toc .Fragments.Identifiers }}
-{{ $series := .CurrentSection }}
-{{ $seriesPages := $series.RegularPages }}
-{{ $otherPages := first 4 (complement $seriesPages (site.GetPage "/posts").RegularPagesRecursive) }}
-{{ if or $showToc $seriesPages $otherPages }}
-  <aside class="reading-rail" aria-label="阅读导航">
-    {{ if $showToc }}
-      <section class="reading-panel article-toc" aria-labelledby="article-toc-label">
-        <h2 id="article-toc-label">本文目录</h2>
-        {{ .TableOfContents }}
-      </section>
-    {{ end }}
-    {{ with $seriesPages }}
-      <nav class="reading-panel article-series" aria-labelledby="article-series-label">
-        <h2 id="article-series-label">系列文章</h2>
-        <p><a href="{{ $series.RelPermalink }}">{{ $series.LinkTitle }}</a></p>
-        <ul>
-          {{ range . }}
-            <li><a href="{{ .RelPermalink }}"{{ if .Eq $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
-          {{ end }}
-        </ul>
-      </nav>
-    {{ end }}
-    {{ with $otherPages }}
-      <nav class="reading-panel" aria-labelledby="other-series-label">
-        <h2 id="other-series-label">其他系列文章</h2>
-        <ul>
-          {{ range . }}
-            <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-          {{ end }}
-        </ul>
-      </nav>
-    {{ end }}
+{{ if and .Params.toc .Fragments.Identifiers }}
+  <aside class="reading-rail reading-panel article-toc" aria-labelledby="article-toc-label">
+    <h2 id="article-toc-label">本文目录</h2>
+    {{ .TableOfContents }}
   </aside>
 {{ end }}

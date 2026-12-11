@@ -226,8 +226,6 @@ img { display: block; max-width: 100%; height: auto; }
   position: sticky;
   top: 20px;
   max-height: calc(100dvh - 40px);
-  display: grid;
-  gap: 12px;
   overflow: auto;
   overflow-wrap: anywhere;
 }
@@ -235,8 +233,6 @@ img { display: block; max-width: 100%; height: auto; }
 .reading-panel ul { margin-top: 6px; }
 .reading-panel a { display: block; padding: 4px 5px; border-radius: 4px; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .reading-panel a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
-.article-series p { margin: 5px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-.article-series [aria-current="page"] { color: var(--teal); background: #e2f2ee; font-weight: 700; }
 .article-header { padding: 28px 0; border-bottom: 1px solid var(--line); }
 .docs-article .article-header { padding-top: 0; }
 .article-header h1 { max-width: 23em; }
