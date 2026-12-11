@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 588" role="img" aria-labelledby="title desc">
+  <title id="title">从上电到业务就绪</title>
+  <desc id="desc">供电复位后执行 Boot ROM，由早期加载器准备 DDR 等资源，再经 U-Boot 交付内核和设备树，最终启动业务服务。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#486581"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="586" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="360" y="39" font-size="27" font-weight="700">从上电到业务就绪</text>
+    <text x="360" y="69" font-size="18" fill="#334e68">典型 U-Boot 路径，具体组件随 SoC 和板卡变化</text>
+    <rect x="45" y="90" width="630" height="63" rx="8" fill="#fff2d9" stroke="#c6a063" stroke-width="1.5"/>
+    <text x="360" y="117" font-size="21" font-weight="700">01  供电、时钟与复位</text>
+    <text x="360" y="140" font-size="17" fill="#334e68">硬件条件稳定，SoC 离开复位状态</text>
+    <path d="M360 154v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="172" width="630" height="63" rx="8" fill="#ecf1f6" stroke="#94a8bc" stroke-width="1.5"/>
+    <text x="360" y="199" font-size="21" font-weight="700">02  SoC Boot ROM</text>
+    <text x="360" y="222" font-size="17" fill="#334e68">根据启动模式寻找首段启动代码</text>
+    <path d="M360 236v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="254" width="630" height="63" rx="8" fill="#ecf1f6" stroke="#94a8bc" stroke-width="1.5"/>
+    <text x="360" y="281" font-size="21" font-weight="700">03  早期加载器</text>
+    <text x="360" y="304" font-size="17" fill="#334e68">板商 loader 或 SPL 等阶段准备 DDR 等资源</text>
+    <path d="M360 318v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="336" width="630" height="63" rx="8" fill="#ecf1f6" stroke="#94a8bc" stroke-width="1.5"/>
+    <text x="360" y="363" font-size="21" font-weight="700">04  U-Boot</text>
+    <text x="360" y="386" font-size="17" fill="#334e68">选择启动介质，交付内核、DTB 和可选的 initramfs</text>
+    <path d="M360 400v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="418" width="630" height="63" rx="8" fill="#e5f4ed" stroke="#75ae96" stroke-width="1.5"/>
+    <text x="360" y="445" font-size="21" font-weight="700">05  Linux 内核</text>
+    <text x="360" y="468" font-size="17" fill="#334e68">初始化驱动，准备或切换根文件系统</text>
+    <path d="M360 482v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="500" width="630" height="63" rx="8" fill="#e6f2ff" stroke="#76a8d0" stroke-width="1.5"/>
+    <text x="360" y="527" font-size="21" font-weight="700">06  PID 1 与业务服务</text>
+    <text x="360" y="550" font-size="17" fill="#334e68">加载配置及依赖，启动网关、显示或采集进程</text>
+  </g>
+</svg>
