@@ -1,32 +1,38 @@
 {{ define "main" }}
-  <article class="article content-width">
-    {{ $isPost := eq .Section "posts" }}
-    {{ if $isPost }}
-      <a class="back-link" href="{{ "posts/" | relURL }}">← 返回文章列表</a>
-    {{ end }}
+  {{ if eq .Section "posts" }}
+    <div class="docs-shell docs-reading">
+      {{ partial "docs/sidebar.html" . }}
+      <article class="docs-article">
+        {{ template "article-content" . }}
+      </article>
+    </div>
+  {{ else }}
+    <article class="article content-width">
+      {{ template "article-content" . }}
+    </article>
+  {{ end }}
+{{ end }}
+
+{{ define "article-content" }}
     <header class="article-header">
-      {{ with .GetTerms "categories" }}
-        <p class="eyebrow"><a href="{{ (index . 0).RelPermalink }}">{{ (index . 0).LinkTitle }}</a></p>
-      {{ end }}
       <h1>{{ .Title }}</h1>
-      {{ if $isPost }}
+      {{ if eq .Section "posts" }}
         <div class="post-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
           {{ range .GetTerms "tags" }}
             <a class="post-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
           {{ end }}
         </div>
+        {{ with .GetTerms "categories" }}
+          <div class="post-meta article-categories" aria-label="文章分类">
+            {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+          </div>
+        {{ end }}
       {{ end }}
       {{ with .Description }}<p class="article-summary">{{ . }}</p>{{ end }}
     </header>
-    <div class="article-layout{{ if .Params.toc }} has-toc{{ end }}">
-      {{ if .Params.toc }}
-        <aside class="article-toc" aria-labelledby="toc-title">
-          <p id="toc-title" class="toc-label">本文目录</p>
-          {{ .TableOfContents }}
-        </aside>
-      {{ end }}
-      <div class="prose">{{ .Content }}</div>
-    </div>
-  </article>
+    {{ if eq .Section "posts" }}
+      {{ partial "docs/reading-rail.html" . }}
+    {{ end }}
+    <div class="article-body prose">{{ .Content }}</div>
 {{ end }}

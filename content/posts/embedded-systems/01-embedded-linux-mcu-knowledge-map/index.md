@@ -7,7 +7,7 @@ weight: 1
 description: "从 Linux 主板与 BSP、MCU 实时固件，到板级接口、异构协作和整机验证，梳理一条可执行的嵌入式学习路线。"
 summary: "从 Linux 主板与 BSP、MCU 实时固件，到板级接口、异构协作和整机验证，梳理一条可执行的嵌入式学习路线。"
 tags: ["嵌入式 Linux", "MCU", "知识体系"]
-categories: ["嵌入式系统"]
+categories: ["嵌入式系统", "Linux", "MCU", "通信"]
 toc: true
 ---
 

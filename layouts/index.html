@@ -1,16 +1,15 @@
 {{ define "main" }}
-  {{ $embedded := site.GetPage "/posts/01-embedded-linux-mcu-knowledge-map" }}
-  {{ $battery := site.GetPage "/posts/02-battery-test-process" }}
+  {{ $embedded := site.GetPage "/posts/embedded-systems/01-embedded-linux-mcu-knowledge-map" }}
+  {{ $battery := site.GetPage "/posts/new-energy/02-battery-test-process" }}
   {{ $posts := site.GetPage "/posts" }}
   <section class="hero">
     <div class="hero-inner content-width">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> EMBEDDED SYSTEMS</p>
-        <h1>嵌入式 Linux<br><span>与 MCU</span></h1>
-        <p>从 Linux 启动与驱动、MCU 实时控制，到工业通信与电池测试的工程笔记。</p>
+        <h1>嵌入式<span>与新能源</span></h1>
+        <p>在 AI 与互联网共享的时代，知识与开源工程触手可及，技术突破更需要持之以恒的积累。无论是钻研技术，还是经营生活，愿诸君<strong>「持戒、律己、博学、善行」</strong>。</p>
         <div class="hero-actions">
           <a class="hero-link" href="{{ $embedded.RelPermalink }}">阅读知识体系 <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="{{ $posts.RelPermalink }}">浏览文章 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ $posts.RelPermalink }}">浏览知识系列 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="system-diagram">
@@ -54,7 +53,7 @@
       <a class="text-link" href="{{ $posts.RelPermalink }}">全部文章 <span aria-hidden="true">→</span></a>
     </div>
     <div class="post-grid">
-      {{ range first 4 $posts.RegularPages }}
+      {{ range first 4 $posts.RegularPagesRecursive }}
         {{ partial "post-card.html" . }}
       {{ else }}
         <p class="empty-state">文章正在整理中。</p>

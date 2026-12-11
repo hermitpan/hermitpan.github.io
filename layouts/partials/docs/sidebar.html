@@ -1,0 +1,46 @@
+{{ $page := . }}
+{{ $posts := site.GetPage "/posts" }}
+{{ $categories := site.GetPage "/categories" }}
+{{ $series := .CurrentSection }}
+{{ $category := "" }}
+{{ if eq .Kind "term" }}
+  {{ if eq .Data.Plural "categories" }}{{ $category = .Path }}{{ end }}
+{{ else }}
+  {{ with .GetTerms "categories" }}{{ $category = (index . 0).Path }}{{ end }}
+{{ end }}
+<aside class="docs-sidebar" aria-label="文档导航" data-docs-sidebar>
+  <nav class="docs-path" aria-label="文档路径">
+    <ol>
+      <li>{{ if .Eq $posts }}<span aria-current="page">全部文章</span>{{ else }}<a href="{{ $posts.RelPermalink }}">文章</a>{{ end }}</li>
+      {{ if eq .Kind "term" }}
+        <li><span aria-hidden="true">›</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a></li>
+      {{ else if and .IsPage (eq .Section "posts") (not ($series.Eq $posts)) }}
+        <li><span aria-hidden="true">›</span><a href="{{ $series.RelPermalink }}">{{ $series.LinkTitle }}</a></li>
+      {{ end }}
+      {{ if not (.Eq $posts) }}<li><span aria-hidden="true">›</span><span aria-current="page">{{ .Title }}</span></li>{{ end }}
+    </ol>
+  </nav>
+
+  {{ partialCached "docs/search.html" $posts site.Language.Lang }}
+
+  <button class="docs-toggle" type="button" hidden data-docs-toggle aria-controls="docs-groups" aria-expanded="false">浏览系列与分类 <span aria-hidden="true">⌄</span></button>
+  <div id="docs-groups" class="docs-groups" data-docs-groups>
+    <nav aria-label="知识系列">
+      <div class="docs-nav-heading"><h2>知识系列</h2></div>
+      {{ range $posts.Sections.ByWeight }}
+        {{ partial "docs/nav-group.html" (dict "group" . "page" $page "activePath" $series.Path "label" "查看系列") }}
+      {{ end }}
+    </nav>
+    <nav aria-label="文章分类">
+      <div class="docs-nav-heading">
+        <h2>分类</h2>
+        <a href="{{ $categories.RelPermalink }}"{{ if .Eq $categories }} aria-current="page"{{ end }}>全部分类</a>
+      </div>
+      {{ range $categories.Pages.ByWeight }}
+        {{ partial "docs/nav-group.html" (dict "group" . "page" $page "activePath" $category "label" "查看分类") }}
+      {{ end }}
+    </nav>
+  </div>
+
+</aside>
+<script src="{{ "js/docs-nav.js" | relURL }}" defer></script>

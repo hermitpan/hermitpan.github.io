@@ -1,0 +1,16 @@
+{{ $group := .group }}
+{{ $articles := $group.RegularPages }}
+{{ if $group.IsSection }}{{ $articles = $group.RegularPagesRecursive }}{{ end }}
+<details class="docs-group"{{ if eq $group.Path .activePath }} open{{ end }}>
+  <summary>
+    <span>{{ $group.LinkTitle }}</span><span class="docs-count" aria-label="{{ len $articles }} 篇文章">{{ len $articles }}</span>
+  </summary>
+  <ul>
+    <li><a class="docs-group-link" href="{{ $group.RelPermalink }}" aria-label="{{ .label }}「{{ $group.LinkTitle }}」"{{ if $group.Eq .page }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+    {{ range $articles }}
+      <li><a href="{{ .RelPermalink }}"{{ if .Eq $.page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+    {{ else }}
+      <li class="docs-empty">暂无文章</li>
+    {{ end }}
+  </ul>
+</details>

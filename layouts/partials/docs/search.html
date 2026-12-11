@@ -1,0 +1,14 @@
+<div class="docs-search" role="search" hidden data-docs-search>
+  <label for="docs-query">搜索文章</label>
+  <input type="search" id="docs-query" placeholder="标题、系列、分类或标签" autocomplete="off" aria-controls="docs-results">
+  <div hidden data-docs-search-panel>
+    <p class="docs-search-status" role="status"></p>
+    <ul id="docs-results">
+      {{ range .RegularPagesRecursive }}
+        <li data-keywords="{{ .Description | default .Summary | plainify }} {{ .CurrentSection.LinkTitle }}{{ range union (.GetTerms "categories") (.GetTerms "tags") }} {{ .LinkTitle }}{{ end }}">
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>

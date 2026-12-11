@@ -1,7 +1,7 @@
 <article class="post-card">
   <div class="post-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-    {{ with .Params.tags }}<span class="meta-divider">·</span><span>{{ index . 0 }}</span>{{ end }}
+    {{ range .GetTerms "categories" }}<a class="post-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
   </div>
   <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
   <p>{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>

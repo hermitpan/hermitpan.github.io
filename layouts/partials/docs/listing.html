@@ -1,0 +1,43 @@
+<div class="docs-shell">
+  {{ partial "docs/sidebar.html" . }}
+  <section class="docs-listing">
+    <header class="page-intro">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{ $isTaxonomy := eq .Kind "taxonomy" }}
+    {{ $groups := .Sections.ByWeight }}
+    {{ if $isTaxonomy }}{{ $groups = .Pages.ByWeight }}{{ end }}
+    {{ with $groups }}
+      {{ if not $isTaxonomy }}<h2 class="series-heading">知识系列</h2>{{ end }}
+      <ul class="term-list">
+        {{ range . }}
+          {{ $articles := .RegularPages }}
+          {{ if .IsSection }}{{ $articles = .RegularPagesRecursive }}{{ end }}
+          <li>
+            <a href="{{ .RelPermalink }}">
+              <strong>{{ .LinkTitle }}</strong>
+              <span class="term-count">{{ len $articles }} 篇</span>
+              {{ with .Description }}<span class="term-description">{{ . }}</span>{{ end }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+    {{ if not $isTaxonomy }}
+      {{ $articles := .RegularPages }}
+      {{ if .IsSection }}{{ $articles = .RegularPagesRecursive }}{{ end }}
+      {{ if $groups }}<h2 class="series-heading">文章列表</h2>{{ end }}
+      {{ $pager := .Paginate $articles }}
+      <div class="post-grid">
+        {{ range $pager.Pages }}
+          {{ partial "post-card.html" . }}
+        {{ else }}
+          <p class="empty-state">{{ if .IsSection }}这个系列暂时没有文章。{{ else }}当前分类还没有文章。{{ end }}</p>
+        {{ end }}
+      </div>
+      {{ if $pager.HasPrev }}<a class="text-link pagination-link" href="{{ $pager.Prev.URL }}">← 上一页</a>{{ end }}
+      {{ if $pager.HasNext }}<a class="text-link pagination-link" href="{{ $pager.Next.URL }}">下一页 →</a>{{ end }}
+    {{ end }}
+  </section>
+</div>

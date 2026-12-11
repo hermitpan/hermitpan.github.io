@@ -1,4 +1,4 @@
 ---
-title: "文章"
-description: "嵌入式 Linux、MCU 固件、系统联调与电池测试。"
+title: "全部文章"
+description: "按知识系列浏览，或按分类和关键词查找文章。"
 ---
