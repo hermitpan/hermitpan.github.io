@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 570" role="img" aria-labelledby="title desc">
+  <title id="title">温度数据怎样到达应用</title>
+  <desc id="desc">传感器经板上 I²C 总线连到 SoC 控制器，Linux 的控制器驱动和温度驱动用 hwmon 向应用提供数据。设备树用于描述型号、地址和资源。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#486581"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="568" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="360" y="39" font-size="27" font-weight="700">温度数据怎样到达应用</text>
+    <text x="360" y="69" font-size="18" fill="#334e68">以 I²C 温度采集为例，沿接口逐层观察</text>
+    <rect x="45" y="90" width="630" height="63" rx="8" fill="#fff2d9" stroke="#c6a063" stroke-width="1.5"/>
+    <text x="360" y="117" font-size="21" font-weight="700">温度传感器</text>
+    <text x="360" y="140" font-size="17" fill="#334e68">数据在芯片寄存器，供电与地址脚由硬件决定</text>
+    <path d="M360 154v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="172" width="630" height="63" rx="8" fill="#fff2d9" stroke="#c6a063" stroke-width="1.5"/>
+    <text x="360" y="199" font-size="21" font-weight="700">板上 I²C 总线与 SoC 控制器</text>
+    <text x="360" y="222" font-size="17" fill="#334e68">SCL / SDA 上的传输和应答可以用仪器观察</text>
+    <path d="M360 236v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="254" width="630" height="63" rx="8" fill="#e5f4ed" stroke="#75ae96" stroke-width="1.5"/>
+    <text x="360" y="281" font-size="21" font-weight="700">Linux 控制器驱动与温度驱动</text>
+    <text x="360" y="304" font-size="17" fill="#334e68">建立 I²C 适配器，匹配设备并解析寄存器</text>
+    <path d="M360 318v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="336" width="630" height="63" rx="8" fill="#e5f4ed" stroke="#75ae96" stroke-width="1.5"/>
+    <text x="360" y="363" font-size="21" font-weight="700">hwmon 接口</text>
+    <text x="360" y="386" font-size="17" fill="#334e68">用户态从 sysfs 读取温度，核对单位和设备名</text>
+    <path d="M360 400v16" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="45" y="418" width="630" height="63" rx="8" fill="#e6f2ff" stroke="#76a8d0" stroke-width="1.5"/>
+    <text x="360" y="445" font-size="21" font-weight="700">采集服务</text>
+    <text x="360" y="468" font-size="17" fill="#334e68">补时间戳，处理异常，按业务规则存储或上报</text>
+    <path d="M45 500h630" stroke="#d9e2ec"/>
+    <text x="360" y="537" font-size="17" fill="#334e68">设备树描述总线、型号、地址与资源，数据不会经设备树转发。</text>
+  </g>
+</svg>

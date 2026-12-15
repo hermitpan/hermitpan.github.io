@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='360' viewBox='0 0 760 360' role='img' aria-labelledby='title desc'>
+  <title id='title'>同是 50 Hz 正弦波，电压刻度不同</title>
+  <desc id='desc'>两张图横轴均为零至二十毫秒。左图是正负一伏的函数发生器信号，右图是约正负三百二十五伏的交流源输出。</desc>
+  <defs>
+    <path id='sine' d='M104 185C124 159 144 135 164 135S204 159 224 185S264 235 284 235S324 211 344 185'/>
+    <g id='axes' fill='none'>
+      <path d='M104 135H344M104 235H344M224 135V235M344 135V235' stroke='#dce5ec'/>
+      <path d='M104 135V235M104 185H344' stroke='#8295a7'/>
+    </g>
+  </defs>
+  <rect x='1' y='1' width='758' height='358' rx='16' fill='#f3f6f8' stroke='#d7e0e8'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#152338'>
+    <text x='24' y='36' font-size='24' font-weight='700'>两个 50 Hz 正弦波的输出电压</text>
+    <g fill='white' stroke='#d7e0e8'>
+      <rect x='24' y='56' width='346' height='280' rx='10'/>
+      <rect x='390' y='56' width='346' height='280' rx='10'/>
+    </g>
+    <g font-size='23' font-weight='700'>
+      <text x='44' y='91'>函数发生器</text>
+      <text x='410' y='91'>可编程交流源</text>
+    </g>
+    <g fill='none' stroke-width='3.5' stroke-linecap='round'>
+      <use href='#axes'/>
+      <use href='#axes' transform='translate(366)'/>
+      <use href='#sine' stroke='#245a9a'/>
+      <use href='#sine' stroke='#076b5b' transform='translate(366)'/>
+    </g>
+    <g fill='#506177' font-size='18' text-anchor='end'>
+      <text x='96' y='141'>+1</text><text x='96' y='191'>0</text><text x='96' y='241'>−1</text>
+      <text x='462' y='141'>+325</text><text x='462' y='191'>0</text><text x='462' y='241'>−325</text>
+    </g>
+    <g fill='#506177' font-size='17'>
+      <text x='44' y='116'>电压 / V</text><text x='410' y='116'>电压 / V</text>
+      <text x='104' y='260' text-anchor='middle'>0</text><text x='224' y='260' text-anchor='middle'>10</text><text x='344' y='260' text-anchor='end'>20 ms</text>
+      <text x='470' y='260' text-anchor='middle'>0</text><text x='590' y='260' text-anchor='middle'>10</text><text x='710' y='260' text-anchor='end'>20 ms</text>
+    </g>
+    <path d='M44 277H350M410 277H716' stroke='#d7e0e8'/>
+    <g font-size='20' font-weight='700'>
+      <text x='44' y='312' fill='#245a9a'>2 Vpp · 信号激励</text>
+      <text x='410' y='312' fill='#076b5b'>230 Vrms · 交流供电</text>
+    </g>
+  </g>
+</svg>

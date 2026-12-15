@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="415" viewBox="0 0 900 415" role="img" aria-labelledby="title desc">
+  <title id="title">供电与放电的能量路径</title>
+  <desc id="desc">直流源经同步 Buck 向被测设备送电。电池放电由独立吸收支路接收并散热，两端口使能互锁。</desc>
+  <rect x="1" y="1" width="898" height="413" rx="18" fill="#f5f8fc" stroke="#cfdae7"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17283c">
+    <defs><marker id="sourceArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#235da6"/></marker><marker id="sinkArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#087762"/></marker><marker id="signalArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#637891"/></marker></defs>
+    <text x="28" y="45" font-size="26" font-weight="700">双端口数控直流源与放电级</text>
+    <rect x="27" y="65" width="846" height="102" rx="12" fill="#eaf2fc" stroke="#b2c9e6"/>
+    <rect x="45" y="86" width="172" height="60" rx="12" fill="#fff" stroke="#b2c9e6"/>
+      <text x="131" y="112" text-anchor="middle" font-size="17" font-weight="700">36 V 隔离母线</text>
+      <text x="131" y="133" text-anchor="middle" font-size="13" fill="#445970">来自 220 V AC 前级</text>
+    <rect x="267" y="86" width="172" height="60" rx="12" fill="#fff" stroke="#b2c9e6"/>
+      <text x="353" y="112" text-anchor="middle" font-size="17" font-weight="700">同步 Buck</text>
+      <text x="353" y="133" text-anchor="middle" font-size="13" fill="#445970">模拟 CV／CC</text>
+    <rect x="489" y="86" width="145" height="60" rx="12" fill="#fff" stroke="#b2c9e6"/>
+      <text x="561.5" y="112" text-anchor="middle" font-size="17" font-weight="700">供电端</text>
+      <text x="561.5" y="133" text-anchor="middle" font-size="13" fill="#445970">反灌阻断＋切断</text>
+    <rect x="684" y="86" width="169" height="60" rx="12" fill="#fff" stroke="#b2c9e6"/>
+      <text x="768.5" y="112" text-anchor="middle" font-size="17" font-weight="700">被测设备</text>
+      <text x="768.5" y="133" text-anchor="middle" font-size="13" fill="#445970">接收直流能量</text>
+    <path d="M217 116H264" fill="none" stroke="#235da6" stroke-width="2.5" marker-end="url(#sourceArrow)"/>
+    <path d="M439 116H486" fill="none" stroke="#235da6" stroke-width="2.5" marker-end="url(#sourceArrow)"/>
+    <path d="M634 116H681" fill="none" stroke="#235da6" stroke-width="2.5" marker-end="url(#sourceArrow)"/>
+    <rect x="27" y="185" width="846" height="102" rx="12" fill="#e9f7f1" stroke="#a5d0c2"/>
+    <rect x="45" y="206" width="172" height="60" rx="12" fill="#fff" stroke="#a5d0c2"/>
+      <text x="131" y="232" text-anchor="middle" font-size="17" font-weight="700">电池／模拟电池</text>
+      <text x="131" y="253" text-anchor="middle" font-size="13" fill="#445970">发出直流能量</text>
+    <rect x="267" y="206" width="172" height="60" rx="12" fill="#fff" stroke="#a5d0c2"/>
+      <text x="353" y="232" text-anchor="middle" font-size="17" font-weight="700">放电端</text>
+      <text x="353" y="253" text-anchor="middle" font-size="13" fill="#445970">反接检测＋切断</text>
+    <rect x="489" y="206" width="145" height="60" rx="12" fill="#fff" stroke="#a5d0c2"/>
+      <text x="561.5" y="232" text-anchor="middle" font-size="17" font-weight="700">线性吸收级</text>
+      <text x="561.5" y="253" text-anchor="middle" font-size="13" fill="#445970">独立恒流支路</text>
+    <rect x="684" y="206" width="169" height="60" rx="12" fill="#fff" stroke="#a5d0c2"/>
+      <text x="768.5" y="232" text-anchor="middle" font-size="17" font-weight="700">独立散热器</text>
+      <text x="768.5" y="253" text-anchor="middle" font-size="13" fill="#445970">把电池能量耗散为热</text>
+    <path d="M217 236H264" fill="none" stroke="#087762" stroke-width="2.5" marker-end="url(#sinkArrow)"/>
+    <path d="M439 236H486" fill="none" stroke="#087762" stroke-width="2.5" marker-end="url(#sinkArrow)"/>
+    <path d="M634 236H681" fill="none" stroke="#087762" stroke-width="2.5" marker-end="url(#sinkArrow)"/>
+    <rect x="204" y="321" width="492" height="62" rx="12" fill="#fff" stroke="#bdccdd"/>
+      <text x="450" y="347" text-anchor="middle" font-size="17" font-weight="700">MCU、编码器与硬件互锁</text>
+      <text x="450" y="368" text-anchor="middle" font-size="13" fill="#445970">采样 V、I、温度；生成给定；两端口仅允许一路启用</text>
+    <path d="M279 321V303H241V158H353V150" fill="none" stroke="#637891" stroke-width="2.5" marker-end="url(#signalArrow)"/>
+    <path d="M620 321V302H562V270" fill="none" stroke="#637891" stroke-width="2.5" marker-end="url(#signalArrow)"/>
+    <path d="M353 266V294H422V317" fill="none" stroke="#637891" stroke-width="2.5" marker-end="url(#signalArrow)"/>
+    <path d="M634 137H663V175H884V352H700" fill="none" stroke="#637891" stroke-width="2.5" marker-end="url(#signalArrow)"/>
+    <text x="361" y="290" font-size="14" fill="#445970">放电回读</text>
+    <text x="752" y="344" font-size="14" fill="#445970">供电回读</text>
+  </g>
+</svg>

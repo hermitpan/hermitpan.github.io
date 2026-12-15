@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="491" viewBox="0 0 900 491" role="img" aria-labelledby="title desc">
+  <title id="title">供电端伏安特性</title>
+  <desc id="desc">显示 24 V 与 12 A 电压电流边界、120 W 恒功率曲线和 4 欧姆负载线。</desc>
+  <rect x="1" y="1" width="898" height="489" rx="18" fill="#f5f8fc" stroke="#cfdae7"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17283c">
+    <text x="28" y="45" font-size="26" font-weight="700">供电端伏安特性</text>
+    <rect x="29" y="67" width="842" height="401" rx="12" fill="#fff" stroke="#bdccdd"/>
+    <g font-size="14" fill="#445970">
+      <path d="M98 406H688" stroke="#d8e2ed"/><text x="84" y="411" text-anchor="end">0</text>
+    <path d="M98 334H688" stroke="#d8e2ed"/><text x="84" y="339" text-anchor="end">6</text>
+    <path d="M98 262H688" stroke="#d8e2ed"/><text x="84" y="267" text-anchor="end">12</text>
+    <path d="M98 190H688" stroke="#d8e2ed"/><text x="84" y="195" text-anchor="end">18</text>
+    <path d="M98 118H688" stroke="#d8e2ed"/><text x="84" y="123" text-anchor="end">24</text>
+      <path d="M98 406v6" stroke="#637891"/><text x="98" y="431" text-anchor="middle">0</text>
+    <path d="M192 406v6" stroke="#637891"/><text x="192" y="431" text-anchor="middle">2</text>
+    <path d="M286 406v6" stroke="#637891"/><text x="286" y="431" text-anchor="middle">4</text>
+    <path d="M380 406v6" stroke="#637891"/><text x="380" y="431" text-anchor="middle">6</text>
+    <path d="M474 406v6" stroke="#637891"/><text x="474" y="431" text-anchor="middle">8</text>
+    <path d="M568 406v6" stroke="#637891"/><text x="568" y="431" text-anchor="middle">10</text>
+    <path d="M662 406v6" stroke="#637891"/><text x="662" y="431" text-anchor="middle">12</text>
+    </g>
+    <path d="M98 95V406H688" fill="none" stroke="#637891" stroke-width="1.6"/>
+    <text x="57" y="92" font-size="15" font-weight="700">V / V</text>
+    <text x="695" y="411" font-size="15" font-weight="700">I / A</text>
+    <path d="M98 118H662V406" fill="none" stroke="#235da6" stroke-width="4"/>
+    <path d="M333.0 118.0 L344.8 131.7 L356.5 144.2 L368.3 155.6 L380.0 166.0 L391.8 175.6 L403.5 184.5 L415.3 192.7 L427.0 200.3 L438.8 207.4 L450.5 214.0 L462.3 220.2 L474.0 226.0 L485.8 231.5 L497.5 236.6 L509.3 241.4 L521.0 246.0 L532.8 250.3 L544.5 254.4 L556.3 258.3 L568.0 262.0 L579.8 265.5 L591.5 268.9 L603.3 272.0 L615.0 275.1 L626.8 278.0 L638.5 280.8 L650.3 283.4 L662.0 286.0" fill="none" stroke="#087762" stroke-width="4"/>
+    <path d="M98 406L380 118" fill="none" stroke="#a44d23" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <circle cx="333" cy="118" r="5.5" fill="#087762" stroke="white" stroke-width="1.5"/>
+    <circle cx="662" cy="286" r="5.5" fill="#087762" stroke="white" stroke-width="1.5"/>
+    <circle cx="355.5" cy="143.1" r="5" fill="#a44d23" stroke="white" stroke-width="1.5"/>
+    <text x="132" y="105" font-size="16" font-weight="700" fill="#235da6">CV 上限 24 V</text>
+    <text x="675" y="374" font-size="16" font-weight="700" fill="#235da6">CC 上限 12 A</text>
+    <text x="457" y="206" font-size="16" font-weight="700" fill="#087762">CP 120 W</text>
+    <text x="208" y="273" font-size="15" fill="#a44d23">4 Ω 负载线</text>
+    <text x="399" y="150" font-size="14" fill="#a44d23">约 21.91 V / 5.48 A</text>
+    <path d="M365 144H392" fill="none" stroke="#a44d23" stroke-width="1.5"/>
+    <text x="680" y="289" font-size="14" fill="#087762">10 V / 12 A</text>
+    <text x="97" y="454" font-size="15" fill="#445970">恒功率段位于（5 A，24 V）与（12 A，10 V）之间。</text>
+  </g>
+</svg>

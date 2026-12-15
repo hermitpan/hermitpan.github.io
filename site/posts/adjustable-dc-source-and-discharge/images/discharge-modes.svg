@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" role="img" aria-labelledby="title desc">
+  <title id="title">四种电池放电趋势</title>
+  <desc id="desc">恒流时端电压下降，恒压时吸收电流下降。先恒流后恒压可按尾电流结束。恒功率时电流随电压下降上升，达到限流后功率下降。</desc>
+  <rect x="1" y="1" width="898" height="508" rx="18" fill="#f5f8fc" stroke="#cfdae7"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17283c">
+    <text x="29" y="43" font-size="26" font-weight="700">电池放电的四种控制模式</text>
+    <path d="M602 35h26" stroke="#235da6" stroke-width="3.5"/><path d="M718 35h26" stroke="#087762" stroke-width="3.5" stroke-dasharray="7 4"/>
+    <text x="635" y="40" font-size="15">电压 V</text><text x="752" y="40" font-size="15">电流 I</text>
+    <g transform="translate(28 65)">
+      <rect x="0" y="0" width="403" height="202" rx="12" fill="#fff" stroke="#bdccdd"/>
+      <text x="17" y="28" font-size="18" font-weight="700">CC｜恒流</text>
+      <path d="M40 49V156H375M40 112H375M40 74H375" stroke="#d7e2ee" fill="none"/>
+      <text x="15" y="61" font-size="13" fill="#445970">幅值</text>
+      <text x="354" y="174" font-size="13" fill="#445970">时间</text>
+      <path d="M350 49V156" stroke="#8294a7" stroke-dasharray="4 4"/>
+      <path d="M46 62C135 66 217 87 282 107Q329 123 350 142" fill="none" stroke="#235da6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 105H350 M350 105V154" fill="none" stroke="#087762" stroke-width="3.5" stroke-dasharray="7 4" stroke-linecap="round"/>
+      <text x="17" y="190" font-size="14" fill="#445970">电流不变，电压达到截止门限后退出。</text>
+    </g>
+    <g transform="translate(469 65)">
+      <rect x="0" y="0" width="403" height="202" rx="12" fill="#fff" stroke="#bdccdd"/>
+      <text x="17" y="28" font-size="18" font-weight="700">CV｜恒压</text>
+      <path d="M40 49V156H375M40 112H375M40 74H375" stroke="#d7e2ee" fill="none"/>
+      <text x="15" y="61" font-size="13" fill="#445970">幅值</text>
+      <text x="354" y="174" font-size="13" fill="#445970">时间</text>
+
+      <path d="M46 90H350" fill="none" stroke="#235da6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 61C118 68 171 99 233 123Q291 141 350 147" fill="none" stroke="#087762" stroke-width="3.5" stroke-dasharray="7 4" stroke-linecap="round"/>
+      <text x="17" y="190" font-size="14" fill="#445970">负载调节吸收电流以维持目标电压。</text>
+    </g>
+    <g transform="translate(28 282)">
+      <rect x="0" y="0" width="403" height="202" rx="12" fill="#fff" stroke="#bdccdd"/>
+      <text x="17" y="28" font-size="18" font-weight="700">CC-CV｜先恒流再恒压</text>
+      <path d="M40 49V156H375M40 112H375M40 74H375" stroke="#d7e2ee" fill="none"/>
+      <text x="15" y="61" font-size="13" fill="#445970">幅值</text>
+      <text x="354" y="174" font-size="13" fill="#445970">时间</text>
+      <path d="M207 49V156" stroke="#8294a7" stroke-dasharray="4 4"/><text x="215" y="64" font-size="13" fill="#445970">交接点</text>
+      <path d="M46 62C104 67 156 78 207 90H350" fill="none" stroke="#235da6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 106H207C243 106 271 128 350 146" fill="none" stroke="#087762" stroke-width="3.5" stroke-dasharray="7 4" stroke-linecap="round"/>
+      <text x="17" y="190" font-size="14" fill="#445970">进入恒压平台后，等待尾电流条件达成。</text>
+    </g>
+    <g transform="translate(469 282)">
+      <rect x="0" y="0" width="403" height="202" rx="12" fill="#fff" stroke="#bdccdd"/>
+      <text x="17" y="28" font-size="18" font-weight="700">CP｜恒功率</text>
+      <path d="M40 49V156H375M40 112H375M40 74H375" stroke="#d7e2ee" fill="none"/>
+      <text x="15" y="61" font-size="13" fill="#445970">幅值</text>
+      <text x="354" y="174" font-size="13" fill="#445970">时间</text>
+      <path d="M261 49V156" stroke="#8294a7" stroke-dasharray="4 4"/><text x="268" y="65" font-size="13" fill="#445970">电流上限</text>
+      <path d="M46 67C166 75 268 106 350 141" fill="none" stroke="#235da6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M46 133C119 126 210 100 261 73H350" fill="none" stroke="#087762" stroke-width="3.5" stroke-dasharray="7 4" stroke-linecap="round"/>
+      <text x="17" y="190" font-size="14" fill="#445970">限流前电压越低，维持功率所需电流越大。</text>
+    </g>
+  </g>
+</svg>

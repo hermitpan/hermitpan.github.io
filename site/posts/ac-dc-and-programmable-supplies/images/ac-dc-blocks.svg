@@ -1,0 +1,34 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='350' viewBox='0 0 840 350' role='img' aria-labelledby='title desc'>
+  <title id='title'>隔离式开关 AC-DC 功率与反馈路径</title>
+  <desc id='desc'>市电经输入保护和滤波、整流和可选 PFC 建立直流母线，功率穿过高频隔离级，由次级整流滤波后输出。次级电压电流采样经隔离反馈控制功率级。</desc>
+  <defs>
+    <marker id='power' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L7 4L0 8Z' fill='#245a9a'/></marker>
+    <marker id='feedback' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0L7 4L0 8Z' fill='#187a65'/></marker>
+  </defs>
+  <rect x='1' y='1' width='838' height='348' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>隔离式开关 AC-DC 功率与反馈路径</text>
+    <text x='26' y='71' font-size='15' fill='#435c73'>以次级反馈架构为例，适配器或可调直流源会按设计增减功率级。</text>
+    <path d='M526 94v199' stroke='#99adbf' stroke-width='1.6' stroke-dasharray='5 5'/>
+    <g font-size='14' text-anchor='middle' fill='#435c73'><text x='478' y='105'>一次侧</text><text x='575' y='105'>二次侧</text></g>
+    <g stroke='#245a9a' stroke-width='2.2' marker-end='url(#power)' fill='none'>
+      <path d='M150 162h23'/><path d='M320 162h24'/><path d='M450 162h23'/><path d='M576 162h23'/><path d='M726 162h24'/>
+    </g>
+    <g fill='#e1edfa' stroke='#a2bcdb'>
+      <rect x='28' y='121' width='120' height='82' rx='10'/><rect x='176' y='121' width='142' height='82' rx='10'/><rect x='347' y='121' width='101' height='82' rx='10'/>
+    </g>
+    <rect x='476' y='121' width='98' height='82' rx='10' fill='#fbefd9' stroke='#dab57e'/>
+    <g fill='#dff3eb' stroke='#9ccabb'><rect x='602' y='121' width='122' height='82' rx='10'/><rect x='753' y='121' width='60' height='82' rx='10'/></g>
+    <g font-size='16' font-weight='700' text-anchor='middle'>
+      <text x='88' y='154'>保护与 EMI</text><text x='247' y='154'>整流与 PFC</text><text x='398' y='154'>高频开关</text><text x='525' y='154'>隔离磁件</text><text x='663' y='154'>次级整流</text><text x='783' y='154'>输出</text>
+    </g>
+    <g font-size='13' fill='#435c73' text-anchor='middle'>
+      <text x='88' y='178'>交流输入</text><text x='247' y='178'>PFC 可选</text><text x='398' y='178'>直流母线供电</text><text x='525' y='178'>传递功率</text><text x='663' y='178'>滤波 / 可调级</text><text x='783' y='178'>V / I</text>
+    </g>
+    <path d='M783 204v45H397v-43' fill='none' stroke='#187a65' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#feedback)'/>
+    <rect x='455' y='230' width='144' height='37' rx='8' fill='white' stroke='#9ccabb'/>
+    <text x='527' y='253' font-size='15' text-anchor='middle' fill='#17624f'>隔离反馈</text>
+    <text x='677' y='272' font-size='14' text-anchor='middle' fill='#17624f'>输出电压 / 电流采样</text>
+    <text x='26' y='319' font-size='14' fill='#435c73'>实线表示功率方向，虚线表示反馈方向。隔离边界贯穿功率和反馈路径。</text>
+  </g>
+</svg>

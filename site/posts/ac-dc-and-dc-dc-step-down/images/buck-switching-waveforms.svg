@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="422" viewBox="0 0 840 422" role="img" aria-labelledby="title desc">
+  <title id="title">同步 Buck 的开关节点与电感电流</title>
+  <desc id="desc">连续导通模式的两周期波形。高侧导通时开关节点为输入电压且电感电流上升，续流时开关节点近似零且电感电流下降。</desc>
+  <rect x="1" y="1" width="838" height="420" rx="18" fill="#f6f9fc" stroke="#cfdae7"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17283c">
+    <text x="28" y="42" font-size="24" font-weight="700">同步 Buck 的开关节点与电感电流</text>
+    <rect x="28" y="64" width="784" height="322" rx="12" fill="#fff" stroke="#cfdae7"/>
+    <path d="M114 93V350M231 93V350M450 93V350M567 93V350M786 93V350" stroke="#c5d3e4" stroke-dasharray="5 5"/>
+    <path d="M114 176H786M114 349H786" fill="none" stroke="#617791" stroke-width="1.2" />
+    <path d="M114 176V112H231V176H450V112H567V176H786" fill="none" stroke="#245a9a" stroke-width="3.5"/>
+    <path d="M114 327L231 234L450 327L567 234L786 327" fill="none" stroke="#0d785f" stroke-width="3.5"/>
+    <path d="M114 280.5H786" fill="none" stroke="#617791" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <g font-size="15">
+      <text x="48" y="102" font-weight="700">SW</text><text x="49" y="119" fill="#445970">Vin</text><text x="49" y="181" fill="#445970">0 V</text>
+      <text x="48" y="239" font-weight="700">电感电流</text><text x="49" y="286" fill="#445970">Iout</text>
+      <text x="137" y="98" fill="#245a9a">高侧导通</text><text x="291" y="163" fill="#245a9a">低侧续流</text>
+      <text x="132" y="242" fill="#0d785f">电流上升</text><text x="295" y="250" fill="#0d785f">电流下降</text>
+      <text x="135" y="372">D × T</text><text x="302" y="372">(1 − D) × T</text><text x="750" y="369">时间</text>
+    </g>
+    <text x="29" y="407" font-size="14" fill="#445970">虚线为电感电流平均值。示意占空比与算例取值无关。</text>
+  </g>
+</svg>

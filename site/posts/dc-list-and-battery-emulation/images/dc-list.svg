@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='340' viewBox='0 0 840 340' role='img' aria-labelledby='title desc'>
+  <title id='title'>双向电流 List 工步</title>
+  <desc id='desc'>48 V 母线先静置两秒，正向二十安一秒，静置两秒，反向十安半秒，再静置两秒。</desc>
+  <rect x='1' y='1' width='838' height='338' rx='18' fill='#f6f9fc' stroke='#cfdae7'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#17283c'>
+    <text x='26' y='42' font-size='24' font-weight='700'>双向电流 List 工步</text>
+    <text x='26' y='69' font-size='15' fill='#435c73'>48 V 母线，仪器供电为正，仪器吸收为负。</text>
+    <rect x='125' y='100' width='650' height='151' fill='white'/><rect x='297' y='100' width='86' height='151' fill='#e6f5ee'/><rect x='555' y='100' width='43' height='151' fill='#e1edfa'/>
+    <g fill='none' stroke='#a5b8c9'><path d='M125 100v151h650'/><path d='M125 185h650' stroke-dasharray='4 4'/></g>
+    <g stroke='#b3c3d3' stroke-dasharray='4 4'><path d='M297 100v151M383 100v151M555 100v151M598 100v151'/></g>
+    <path d='M125 185H297V125H383V185H555V215H598V185H770' stroke='#245a9a' stroke-width='3.5' fill='none'/>
+    <g font-size='15' fill='#435c73'><text x='35' y='112'>电流 A</text><text x='67' y='130'>+20</text><text x='83' y='190'>0</text><text x='67' y='220'>−10</text></g>
+    <g text-anchor='middle' font-size='14' fill='#435c73'>
+      <text x='125' y='275'>0</text><text x='297' y='275'>2</text><text x='383' y='275'>3</text><text x='555' y='275'>5</text><text x='598' y='275'>5.5</text><text x='770' y='275'>7.5</text>
+      <text x='340' y='115' fill='#17624f'>供电</text><text x='576' y='239' fill='#245a9a'>吸收</text>
+    </g>
+    <text x='775' y='306' text-anchor='end' font-size='15' fill='#435c73'>时间 s →</text>
+  </g>
+</svg>

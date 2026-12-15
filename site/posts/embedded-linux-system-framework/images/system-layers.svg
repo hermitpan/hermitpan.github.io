@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 506" role="img" aria-labelledby="title desc">
+  <title id="title">嵌入式 Linux 整机分层</title>
+  <desc id="desc">五层从下到上为板级硬件、启动固件、Linux 内核与驱动、rootfs 与系统服务、业务应用。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#486581"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="504" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="360" y="39" font-size="27" font-weight="700">嵌入式 Linux 整机分层</text>
+    <text x="360" y="69" font-size="18" fill="#334e68">从底向上看依赖，启动走单独的交接路径</text>
+    <rect x="45" y="90" width="630" height="63" rx="8" fill="#e6f2ff" stroke="#76a8d0" stroke-width="1.5"/>
+    <text x="360" y="117" font-size="21" font-weight="700">业务应用</text>
+    <text x="360" y="140" font-size="17" fill="#334e68">采集服务、HMI、日志、协议与数据上报</text>
+    <rect x="45" y="172" width="630" height="63" rx="8" fill="#e6f2ff" stroke="#76a8d0" stroke-width="1.5"/>
+    <text x="360" y="199" font-size="21" font-weight="700">rootfs 与系统服务</text>
+    <text x="360" y="222" font-size="17" fill="#334e68">init、共享库、工具、权限与服务配置</text>
+    <rect x="45" y="254" width="630" height="63" rx="8" fill="#e5f4ed" stroke="#75ae96" stroke-width="1.5"/>
+    <text x="360" y="281" font-size="21" font-weight="700">Linux 内核与设备驱动</text>
+    <text x="360" y="304" font-size="17" fill="#334e68">调度、网络、文件系统、总线与设备接口</text>
+    <rect x="45" y="336" width="630" height="63" rx="8" fill="#ecf1f6" stroke="#94a8bc" stroke-width="1.5"/>
+    <text x="360" y="363" font-size="21" font-weight="700">启动固件</text>
+    <text x="360" y="386" font-size="17" fill="#334e68">Boot ROM、早期加载器、U-Boot</text>
+    <rect x="45" y="418" width="630" height="63" rx="8" fill="#fff2d9" stroke="#c6a063" stroke-width="1.5"/>
+    <text x="360" y="445" font-size="21" font-weight="700">板级硬件</text>
+    <text x="360" y="468" font-size="17" fill="#334e68">SoC、DDR、存储、电源、外设与收发器</text>
+  </g>
+</svg>
