@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light;
+  --site-header-height: 69px;
   --paper: #f3f6f8;
   --surface: #fff;
   --ink: #152338;
@@ -15,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 24px; }
+html { scroll-padding-top: calc(var(--site-header-height) + 24px); }
 body {
   display: flex;
   flex-direction: column;
@@ -32,8 +33,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 img { display: block; max-width: 100%; height: auto; }
 .content-width, .header-inner, .footer-inner { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 
-.site-header { background: var(--navy); color: #f0f5fa; border-bottom: 1px solid #2c3e52; }
-.header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #f0f5fa; border-bottom: 1px solid #2c3e52; }
+.header-inner { min-height: calc(var(--site-header-height) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; }
 .brand-mark {
   display: grid;
@@ -126,8 +127,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .docs-sidebar {
   position: sticky;
-  top: 20px;
-  max-height: calc(100dvh - 40px);
+  top: calc(var(--site-header-height) + 20px);
+  max-height: calc(100dvh - var(--site-header-height) - 40px);
   overflow: auto;
   scrollbar-gutter: stable;
   padding: 16px;
@@ -213,8 +214,8 @@ img { display: block; max-width: 100%; height: auto; }
   grid-column: 2;
   grid-row: 1 / 3;
   position: sticky;
-  top: 20px;
-  max-height: calc(100dvh - 40px);
+  top: calc(var(--site-header-height) + 20px);
+  max-height: calc(100dvh - var(--site-header-height) - 40px);
   overflow: auto;
   overflow-wrap: anywhere;
 }
@@ -275,8 +276,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 @media (max-width: 680px) {
+  :root { --site-header-height: 59px; }
   .content-width, .header-inner, .footer-inner, .docs-shell { width: calc(100% - 32px); }
-  .header-inner { min-height: 58px; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 34px; gap: 26px; }
   .post-grid, .term-list { grid-template-columns: minmax(0, 1fr); }
   .home-posts { padding-block: 26px 44px; }
