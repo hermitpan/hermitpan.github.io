@@ -121,7 +121,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .docs-reading {
   width: min(1440px, calc(100% - 64px));
-  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: clamp(20px, 2.2vw, 34px);
 }
 .docs-sidebar {
@@ -129,6 +129,7 @@ img { display: block; max-width: 100%; height: auto; }
   top: 20px;
   max-height: calc(100dvh - 40px);
   overflow: auto;
+  scrollbar-gutter: stable;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -185,6 +186,7 @@ img { display: block; max-width: 100%; height: auto; }
   cursor: pointer;
   list-style: none;
 }
+.docs-group summary > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .docs-group .docs-group { border-inline-start: 1px solid var(--line); }
 .docs-group .docs-group > summary { color: var(--teal); font-size: 14px; font-weight: 600; }
 .docs-group summary::-webkit-details-marker { display: none; }
