@@ -1,0 +1,34 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='414' viewBox='0 0 760 414' role='img' aria-labelledby='title desc'>
+  <title id='title'>四开关双向 Buck-Boost 功率级</title>
+  <desc id='desc'>左侧母线和右侧测试端口共用回路参考点。两组上下开关构成半桥，电感位于两个开关节点之间。</desc>
+  <defs>
+    <marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto-start-reverse'><path d='M0 0L8 4L0 8Z' fill='context-stroke'/></marker>
+  </defs>
+  <rect x='1' y='1' width='758' height='412' rx='18' fill='#f4f7fa' stroke='#cdd9e4'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#172a42'>
+    <text x='32' y='44' font-size='25' font-weight='700'>四开关双向 Buck-Boost 功率级</text>
+    <text x='72' y='101' font-size='19' font-weight='700'>母线 +</text>
+    <text x='688' y='101' text-anchor='end' font-size='19' font-weight='700'>测试端口 +</text>
+    <g fill='none' stroke='#29425b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <path d='M69 117H226V146M534 146V117H691M226 182V250M534 182V250M226 286V321M534 286V321M69 321H691'/>
+      <path d='M226 215H317C317 187 347 187 347 215C347 187 377 187 377 215C377 187 407 187 407 215C407 187 437 187 437 215H534'/>
+      <path d='M113 117V204M100 204H126M100 218H126M113 218V321M647 117V204M634 204H660M634 218H660M647 218V321'/>
+    </g>
+    <g fill='#dcf2e8' stroke='#29425b' stroke-width='2'>
+      <rect x='205' y='146' width='42' height='36' rx='5'/><rect x='205' y='250' width='42' height='36' rx='5'/>
+      <rect x='513' y='146' width='42' height='36' rx='5'/><rect x='513' y='250' width='42' height='36' rx='5'/>
+    </g>
+    <g fill='#29425b'>
+      <circle cx='226' cy='215' r='4'/><circle cx='534' cy='215' r='4'/>
+      <circle cx='226' cy='321' r='4'/><circle cx='534' cy='321' r='4'/>
+    </g>
+    <g text-anchor='middle' font-size='15' font-weight='700'>
+      <text x='226' y='169'>Q1</text><text x='226' y='274'>Q2</text><text x='534' y='169'>Q3</text><text x='534' y='274'>Q4</text>
+      <text x='54' y='220'>C₁</text><text x='706' y='220'>C₂</text>
+      <text x='262' y='244'>SW1</text><text x='498' y='244'>SW2</text><text x='377' y='176' font-size='19'>L</text>
+      <text x='380' y='350' font-size='17'>共同回路参考点</text>
+      <text x='380' y='391' font-size='18' fill='#285a8a'>电感电流可双向受控</text>
+    </g>
+    <path d='M315 253H439' stroke='#285a8a' stroke-width='2.5' marker-start='url(#arrow)' marker-end='url(#arrow)'/>
+  </g>
+</svg>

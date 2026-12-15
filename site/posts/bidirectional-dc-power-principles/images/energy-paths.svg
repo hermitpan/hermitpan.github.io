@@ -1,0 +1,39 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='400' viewBox='0 0 760 400' role='img' aria-labelledby='title desc'>
+  <title id='title'>供电、耗散与回馈的能量路径</title>
+  <desc id='desc'>供电路径从交流侧经过有源前端、母线和双向直流变换器到被测件。回馈方向相反。耗散路径将吸收功率变为热量。</desc>
+  <defs>
+    <marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto-start-reverse'><path d='M0 0L8 4L0 8Z' fill='context-stroke'/></marker>
+  </defs>
+  <rect x='1' y='1' width='758' height='398' rx='18' fill='#f4f7fa' stroke='#cdd9e4'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#172a42'>
+    <text x='32' y='44' font-size='25' font-weight='700'>供电、耗散与回馈的能量路径</text>
+    <g fill='#fff' stroke='#cbd8e5'>
+      <rect x='30' y='122' width='122' height='58' rx='8'/>
+      <rect x='182' y='122' width='124' height='58' rx='8'/>
+      <rect x='336' y='122' width='114' height='58' rx='8'/>
+      <rect x='480' y='122' width='124' height='58' rx='8'/>
+      <rect x='634' y='122' width='96' height='58' rx='8'/>
+      <rect x='78' y='277' width='152' height='56' rx='8'/>
+      <rect x='282' y='277' width='196' height='56' rx='8'/>
+      <rect x='530' y='277' width='152' height='56' rx='8'/>
+    </g>
+    <g text-anchor='middle' font-size='17' font-weight='700'>
+      <text x='91' y='157'>交流电网</text><text x='244' y='157'>有源前端</text><text x='393' y='157'>直流母线</text><text x='542' y='157'>双向 DC/DC</text><text x='682' y='157'>被测件</text>
+      <text x='154' y='311'>被测件</text><text x='380' y='311'>耗散负载</text><text x='606' y='311'>散热器与空气</text>
+    </g>
+    <g fill='none' stroke-width='2.5' marker-end='url(#arrow)'>
+      <g stroke='#1a7057'>
+        <path d='M152 140H178'/><path d='M306 140H332'/><path d='M450 140H476'/><path d='M604 140H630'/>
+      </g>
+      <g stroke='#285a8a'>
+        <path d='M634 165H608'/><path d='M480 165H454'/><path d='M336 165H310'/><path d='M182 165H156'/>
+      </g>
+      <g stroke='#a75d19'>
+        <path d='M230 305H278'/><path d='M478 305H526'/>
+      </g>
+    </g>
+    <text x='380' y='85' text-anchor='middle' font-size='18' fill='#1a7057'>供电：电网 → 被测件</text>
+    <text x='380' y='232' text-anchor='middle' font-size='18' fill='#285a8a'>回馈吸收：被测件 → 电网</text>
+    <text x='380' y='365' text-anchor='middle' font-size='18' fill='#8b4b14'>耗散吸收：被测件的电能转为热量</text>
+  </g>
+</svg>

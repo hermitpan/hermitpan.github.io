@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='425' viewBox='0 0 760 425' role='img' aria-labelledby='title desc'>
+  <title id='title'>电压—电流四象限</title>
+  <desc id='desc'>横轴为电压，纵轴为仪器流向被测件的电流。第一和第三象限供能，第二和第四象限吸收。</desc>
+  <defs>
+    <marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto-start-reverse'><path d='M0 0L8 4L0 8Z' fill='context-stroke'/></marker>
+  </defs>
+  <rect x='1' y='1' width='758' height='423' rx='18' fill='#f4f7fa' stroke='#cdd9e4'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#172a42'>
+    <text x='32' y='44' font-size='25' font-weight='700'>端口功率的四个象限</text>
+    <rect x='90' y='90' width='290' height='132' fill='#e1eef9'/>
+    <rect x='380' y='90' width='290' height='132' fill='#dcf2e8'/>
+    <rect x='90' y='222' width='290' height='132' fill='#dcf2e8'/>
+    <rect x='380' y='222' width='290' height='132' fill='#e1eef9'/>
+    <rect x='380' y='90' width='290' height='264' fill='none' stroke='#476780' stroke-width='2' stroke-dasharray='8 5'/>
+    <g stroke='#29425b' stroke-width='2.5' marker-end='url(#arrow)'>
+      <path d='M72 222H704'/>
+      <path d='M380 369V67'/>
+    </g>
+    <g font-size='18' font-weight='700'>
+      <text x='394' y='78'>I（电流）</text>
+      <text x='618' y='209'>V（电压）</text>
+    </g>
+    <g text-anchor='middle'>
+      <g fill='#204e7a'>
+        <text x='235' y='148' font-size='26' font-weight='700'>Ⅱ · 载</text>
+        <text x='235' y='180' font-size='19'>V &lt; 0，I &gt; 0，P &lt; 0</text>
+        <text x='525' y='280' font-size='26' font-weight='700'>Ⅳ · 载</text>
+        <text x='525' y='312' font-size='19'>V &gt; 0，I &lt; 0，P &lt; 0</text>
+      </g>
+      <g fill='#17604b'>
+        <text x='525' y='148' font-size='26' font-weight='700'>Ⅰ · 源</text>
+        <text x='525' y='180' font-size='19'>V &gt; 0，I &gt; 0，P &gt; 0</text>
+        <text x='235' y='280' font-size='26' font-weight='700'>Ⅲ · 源</text>
+        <text x='235' y='312' font-size='19'>V &lt; 0，I &lt; 0，P &gt; 0</text>
+      </g>
+    </g>
+    <text x='34' y='396' font-size='18'>I 从仪器 A 端流向被测件为正</text>
+    <text x='724' y='396' text-anchor='end' font-size='18'>虚线框：正电压双向源的象限</text>
+  </g>
+</svg>

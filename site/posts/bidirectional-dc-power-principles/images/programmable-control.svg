@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='370' viewBox='0 0 760 370' role='img' aria-labelledby='title desc'>
+  <title id='title'>可编程源载的闭环控制</title>
+  <desc id='desc'>上位机、面板或工步写入设定值。模式与限值模块产生目标，电流环调功率级。电压电流采样反馈到模式模块和电流环。保护限制或关闭功率级。</desc>
+  <defs>
+    <marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto-start-reverse'><path d='M0 0L8 4L0 8Z' fill='context-stroke'/></marker>
+  </defs>
+  <rect x='1' y='1' width='758' height='368' rx='18' fill='#f4f7fa' stroke='#cdd9e4'/>
+  <g font-family='Microsoft YaHei, Noto Sans CJK SC, sans-serif' fill='#172a42'>
+    <text x='32' y='44' font-size='25' font-weight='700'>设定值如何变成端口电压和电流</text>
+    <g fill='#fff' stroke='#cbd8e5'>
+      <rect x='32' y='93' width='144' height='73' rx='9'/><rect x='215' y='93' width='155' height='73' rx='9'/>
+      <rect x='408' y='93' width='128' height='73' rx='9'/><rect x='574' y='93' width='154' height='73' rx='9'/>
+      <rect x='395' y='239' width='149' height='61' rx='9'/><rect x='574' y='239' width='154' height='61' rx='9'/>
+    </g>
+    <g text-anchor='middle' font-size='18' font-weight='700'>
+      <text x='104' y='122'>上位机 / 面板</text><text x='104' y='147' font-size='15'>设定与本机 List</text>
+      <text x='292' y='122'>模式与限值</text><text x='292' y='147' font-size='15'>CV / CC / CP / CR</text>
+      <text x='472' y='122'>电流内环</text><text x='472' y='147' font-size='15'>调节 PWM</text>
+      <text x='651' y='122'>双向功率级</text><text x='651' y='147' font-size='15'>连接测试端口</text>
+      <text x='469' y='276'>电压、电流采样</text><text x='651' y='276'>保护与关断</text>
+    </g>
+    <g fill='none' stroke-width='2.5' marker-end='url(#arrow)'>
+      <g stroke='#29425b'>
+        <path d='M176 129H211'/><path d='M370 129H404'/><path d='M536 129H570'/>
+      </g>
+      <g stroke='#285a8a'>
+        <path d='M618 166V201H507V235'/><path d='M469 239V170'/><path d='M395 269H292V170'/>
+      </g>
+      <path d='M651 239V170' stroke='#a75d19'/>
+    </g>
+    <text x='37' y='336' font-size='17' fill='#285a8a'>蓝线为反馈</text><text x='724' y='336' text-anchor='end' font-size='17' fill='#8b4b14'>保护可限流或关断</text>
+  </g>
+</svg>
