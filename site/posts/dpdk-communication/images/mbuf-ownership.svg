@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" role="img" aria-labelledby="title desc">
+  <title id="title">硬件 PMD 中 mbuf 的交接</title>
+  <desc id="desc">mempool 为 RX 队列提供 mbuf，应用通过 RX burst 拿走报文。TX 队列接收成功提交的 mbuf，在完成后由驱动回收；未提交部分由应用重试或归还池。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#405872"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="466" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g fill="none" stroke="#405872" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M289 108v29H160v36"/>
+    <path d="M239 210h51"/>
+    <path d="M462 210h56"/>
+    <path d="M606 173v-36H472v-27"/>
+    <path d="M377 246v49"/>
+    <path d="M253 323H47V85h200" stroke-dasharray="6 5"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43" text-anchor="middle">
+    <text x="380" y="40" font-size="26" font-weight="700">硬件 PMD 中 mbuf 的交接</text>
+    <rect x="249" y="62" width="262" height="46" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="380" y="91" font-size="20" font-weight="700">mempool：可复用缓冲区</text>
+    <text x="217" y="131" font-size="15">补充 RX</text>
+    <text x="548" y="131" font-size="15">TX 完成后回收</text>
+    <rect x="80" y="174" width="159" height="72" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="160" y="203" font-size="20" font-weight="700">RX 队列</text>
+    <text x="160" y="226" font-size="15">NIC DMA 写入</text>
+    <rect x="292" y="174" width="170" height="72" rx="8" fill="#e4f4ee" stroke="#7da792"/>
+    <text x="377" y="203" font-size="20" font-weight="700">应用 worker</text>
+    <text x="377" y="226" font-size="15">解析 / 转发 / 丢弃</text>
+    <rect x="520" y="174" width="172" height="72" rx="8" fill="#fff2df" stroke="#c8a974"/>
+    <text x="606" y="203" font-size="20" font-weight="700">TX 队列</text>
+    <text x="606" y="226" font-size="15">NIC DMA 读取</text>
+    <text x="265" y="267" font-size="15">RX burst</text>
+    <text x="490" y="267" font-size="15">TX burst</text>
+    <rect x="254" y="296" width="246" height="54" rx="8" fill="#f0eefa" stroke="#a297c7"/>
+    <text x="377" y="329" font-size="18" font-weight="700">TX 未接收：应用仍持有</text>
+    <text x="148" y="316" font-size="15">应用释放</text>
+    <text x="380" y="397" font-size="18">仅成功交给 TX 队列的 mbuf 由驱动接管</text>
+    <text x="380" y="426" font-size="16">未提交部分由应用有界重试，或释放回池</text>
+  </g>
+</svg>

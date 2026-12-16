@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="title desc">
+  <title id="title">AF_PACKET 的两种接收路径</title>
+  <desc id="desc">Linux 网卡驱动将报文交给 skb 接收路径，匹配的报文可送给内核协议栈和 packet socket。普通接收复制到 iovec，PACKET_MMAP 复制到 ring 后由应用映射读取。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#405872"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="458" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g fill="none" stroke="#405872" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M380 108v22h-235v20"/>
+    <path d="M380 108v22h119v20"/>
+    <path d="M499 215v50H240v26"/>
+    <path d="M499 215v50h97v26"/>
+    <path d="M240 345v37"/>
+    <path d="M596 345v37"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43" text-anchor="middle">
+    <text x="380" y="40" font-size="26" font-weight="700">AF_PACKET 的两种接收路径</text>
+    <rect x="204" y="60" width="352" height="48" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="380" y="90" font-size="19" font-weight="700">NIC DMA → 驱动 / NAPI → skb</text>
+    <rect x="39" y="151" width="212" height="64" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="145" y="190" font-size="20" font-weight="700">Linux 协议栈</text>
+    <rect x="294" y="151" width="410" height="64" rx="8" fill="#e4f4ee" stroke="#7da792"/>
+    <text x="499" y="180" font-size="20" font-weight="700">packet socket</text>
+    <text x="499" y="202" font-size="15">接口、协议与 socket 过滤</text>
+    <text x="365" y="255" font-size="15">排队</text>
+    <text x="576" y="255" font-size="15">复制帧字节</text>
+    <rect x="105" y="292" width="270" height="53" rx="8" fill="#f0eefa" stroke="#a297c7"/>
+    <text x="240" y="325" font-size="20" font-weight="700">普通 socket 队列</text>
+    <rect x="467" y="292" width="258" height="53" rx="8" fill="#fff2df" stroke="#c8a974"/>
+    <text x="596" y="325" font-size="20" font-weight="700">PACKET_MMAP RX ring</text>
+    <text x="240" y="412" font-size="17">recvmsg：复制到应用 iovec</text>
+    <text x="596" y="412" font-size="17">mmap：应用读共享区，再归还</text>
+  </g>
+</svg>
