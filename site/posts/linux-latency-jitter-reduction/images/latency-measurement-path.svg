@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="title description">
+  <title id="title">报文端到端延迟与定时唤醒延迟</title>
+  <desc id="description">上半部从网卡入口经过 IRQ、NAPI 和应用到网卡出口，下半部显示 cyclictest 从预定唤醒时刻到线程恢复执行的测量区间。</desc>
+  <defs>
+    <marker id="packet-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="timer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="378" rx="20" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#172554">
+    <text x="38" y="51" font-size="25" font-weight="700">报文转发：按序号匹配同一帧</text>
+    <g fill="#dbeafe" stroke="#93c5fd">
+      <rect x="38" y="74" width="190" height="78" rx="10"/>
+      <rect x="270" y="74" width="190" height="78" rx="10"/>
+      <rect x="502" y="74" width="190" height="78" rx="10"/>
+      <rect x="734" y="74" width="190" height="78" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="21" font-weight="700">
+        <text x="133" y="107">入口网卡</text>
+        <text x="365" y="107">IRQ / NAPI</text>
+        <text x="597" y="107">业务线程</text>
+        <text x="829" y="107">出口网卡</text>
+      </g>
+      <g font-size="16">
+        <text x="133" y="133">RX 与 DMA 入环</text>
+        <text x="365" y="133">中断合并与收包轮询</text>
+        <text x="597" y="133">唤醒、处理和提交发送</text>
+        <text x="829" y="133">TX 排队和实际上线路</text>
+      </g>
+    </g>
+    <g stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#packet-arrow)">
+      <path d="M233 113H263"/>
+      <path d="M465 113H495"/>
+      <path d="M697 113H727"/>
+    </g>
+    <path d="M133 158V180M829 158V180" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M134 180H828" stroke="#1d4ed8" stroke-width="2.5" marker-start="url(#packet-arrow)" marker-end="url(#packet-arrow)"/>
+    <g text-anchor="middle" font-size="16">
+      <text x="133" y="209">t₀：入口收帧</text>
+      <text x="481" y="209" font-weight="700">端到端转发延迟 = t₁ − t₀</text>
+      <text x="829" y="209">t₁：出口发帧</text>
+    </g>
+    <path d="M38 232H924" stroke="#cbd5e1"/>
+    <g fill="#134e4a">
+      <text x="38" y="275" font-size="25" font-weight="700">cyclictest：定时唤醒测试，不经过网口</text>
+      <path d="M207 307H754" stroke="#0f766e" stroke-width="3" marker-end="url(#timer-arrow)"/>
+      <circle cx="207" cy="307" r="5" fill="#0f766e"/>
+      <g font-size="17">
+        <text x="207" y="340" text-anchor="middle">计划唤醒时刻</text>
+        <text x="754" y="340" text-anchor="middle">线程恢复执行后读时钟</text>
+      </g>
+    </g>
+  </g>
+</svg>
