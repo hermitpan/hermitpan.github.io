@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+  <title id="title">Linux 二层接收数据路径</title>
+  <desc id="desc">Linux 驱动先运行 native XDP。放行的包可以进入 skb 路径，由普通 packet socket 或 PACKET_MMAP 读取；重定向的包可以进入 AF_XDP 的 UMEM。独占端口的 DPDK 硬件 PMD 直接轮询队列。</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path fill="#405872" d="M0 0l10 5-10 5z"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="618" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g fill="none" stroke="#405872" stroke-width="2" marker-end="url(#tip)">
+    <path d="M380 120v23H285v21"/>
+    <path d="M380 120v23h255v21"/>
+    <path d="M285 220v35"/>
+    <path d="M225 312v63H178v24"/>
+    <path d="M350 312v63h75v24"/>
+    <path d="M178 466v33h-67v25"/>
+    <path d="M178 466v33h91v25"/>
+    <path d="M425 466v58"/>
+    <path d="M635 220v179"/>
+    <path d="M635 466v58"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#102a43" text-anchor="middle">
+    <text x="380" y="43" font-size="27" font-weight="700">Linux 二层接收数据路径</text>
+    <rect x="245" y="73" width="270" height="47" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="380" y="103" font-size="20" font-weight="700">网卡 RX 队列 / DMA</text>
+
+    <rect x="129" y="166" width="312" height="54" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="285" y="200" font-size="20" font-weight="700">Linux 驱动 / NAPI</text>
+    <rect x="153" y="257" width="264" height="55" rx="8" fill="#e5f6ee" stroke="#7da792"/>
+    <text x="285" y="291" font-size="19" font-weight="700">native XDP</text>
+    <text x="178" y="357" font-size="15" fill="#405872">PASS</text>
+    <text x="442" y="357" font-size="15" fill="#405872">REDIRECT → XSKMAP</text>
+
+    <rect x="44" y="400" width="268" height="66" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="178" y="426" font-size="19" font-weight="700">skb 路径</text>
+    <text x="178" y="450" font-size="15" fill="#405872">协议分发与 packet socket 挂点</text>
+    <rect x="339" y="400" width="172" height="66" rx="8" fill="#e5f6ee" stroke="#7da792"/>
+    <text x="425" y="426" font-size="19" font-weight="700">AF_XDP</text>
+    <text x="425" y="450" font-size="15" fill="#405872">UMEM 与描述符</text>
+
+    <rect x="544" y="166" width="182" height="54" rx="8" fill="#fff1d9" stroke="#c6a063"/>
+    <text x="635" y="200" font-size="19" font-weight="700">DPDK 硬件 PMD</text>
+    <text x="660" y="295" font-size="15" fill="#405872" text-anchor="start">轮询</text>
+    <rect x="544" y="400" width="182" height="66" rx="8" fill="#fff1d9" stroke="#c6a063"/>
+    <text x="635" y="426" font-size="19" font-weight="700">rte_mbuf</text>
+    <text x="635" y="450" font-size="15" fill="#405872">批量取包</text>
+
+    <rect x="36" y="525" width="150" height="63" rx="8" fill="#eaf1fc" stroke="#8aa5c5"/>
+    <text x="111" y="551" font-size="17" font-weight="700">recvmsg</text>
+    <text x="111" y="574" font-size="14" fill="#405872">复制到用户缓冲区</text>
+    <rect x="194" y="525" width="150" height="63" rx="8" fill="#eaf1fc" stroke="#8aa5c5"/>
+    <text x="269" y="551" font-size="17" font-weight="700">PACKET_MMAP</text>
+    <text x="269" y="574" font-size="14" fill="#405872">读映射的 RX ring</text>
+    <rect x="350" y="525" width="150" height="63" rx="8" fill="#e5f6ee" stroke="#7da792"/>
+    <text x="425" y="551" font-size="17" font-weight="700">XSK 应用</text>
+    <text x="425" y="574" font-size="14" fill="#405872">读 UMEM 中的帧</text>
+    <rect x="544" y="525" width="182" height="63" rx="8" fill="#fff1d9" stroke="#c6a063"/>
+    <text x="635" y="551" font-size="17" font-weight="700">DPDK 应用</text>
+    <text x="635" y="574" font-size="14" fill="#405872">处理 mbuf</text>
+  </g>
+</svg>
