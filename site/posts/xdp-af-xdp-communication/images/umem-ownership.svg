@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" role="img" aria-labelledby="title desc">
+  <title id="title">AF_XDP 四个 ring 与 UMEM 的所有权</title>
+  <desc id="desc">接收依次经过应用空闲池、FILL、驱动、RX 和应用。发送依次经过应用准备、TX、驱动、COMPLETION 和应用空闲池。应用可用收到的 chunk 构造应答。</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="8" refY="5" orient="auto">
+      <path fill="#405872" d="M0 0l10 5-10 5z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="546" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g fill="none" stroke="#405872" stroke-width="2" marker-end="url(#tip)">
+    <path d="M205 145v21"/><path d="M205 219v21"/><path d="M205 293v21"/><path d="M205 367v21"/>
+    <path d="M545 145v21"/><path d="M545 219v21"/><path d="M545 293v21"/><path d="M545 367v21"/>
+    <path d="M205 441v35h512V120h-32" stroke-dasharray="5 4"/>
+  </g>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="380" y="41" font-size="27" font-weight="700">AF_XDP 四个 ring 与 UMEM 的所有权</text>
+    <text x="205" y="77" font-size="19" font-weight="700">接收</text>
+    <text x="545" y="77" font-size="19" font-weight="700">发送</text>
+
+    <rect x="68" y="94" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="205" y="126" font-size="17">应用持有空闲 chunk</text>
+    <rect x="68" y="168" width="274" height="51" rx="8" fill="#e5f6ee" stroke="#7da792"/>
+    <text x="205" y="200" font-size="17" font-weight="700">FILL ring · 提交空地址</text>
+    <rect x="68" y="242" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="205" y="274" font-size="17">驱动收到帧，填充 UMEM</text>
+    <rect x="68" y="316" width="274" height="51" rx="8" fill="#e5f6ee" stroke="#7da792"/>
+    <text x="205" y="348" font-size="17" font-weight="700">RX ring · 向应用交付帧</text>
+    <rect x="68" y="390" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="205" y="422" font-size="17">应用读帧，处理完成后回收</text>
+
+    <rect x="408" y="94" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="545" y="126" font-size="17">应用在 UMEM 中准备帧</text>
+    <rect x="408" y="168" width="274" height="51" rx="8" fill="#fff1d9" stroke="#c6a063"/>
+    <text x="545" y="200" font-size="17" font-weight="700">TX ring · 提交待发帧</text>
+    <rect x="408" y="242" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="545" y="274" font-size="17">内核与驱动处理发送</text>
+    <rect x="408" y="316" width="274" height="51" rx="8" fill="#fff1d9" stroke="#c6a063"/>
+    <text x="545" y="348" font-size="17" font-weight="700">COMPLETION ring · 归还地址</text>
+    <rect x="408" y="390" width="274" height="51" rx="8" fill="#e7eef5" stroke="#98abbf"/>
+    <text x="545" y="422" font-size="17">应用重新取得 chunk</text>
+
+    <text x="461" y="500" font-size="15" fill="#405872">如需回包，应用可用收到的 chunk 构造应答再提交 TX</text>
+    <text x="380" y="527" font-size="15" fill="#405872">四个 ring 交换描述符或地址，帧字节留在 UMEM</text>
+  </g>
+</svg>
