@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="582" viewBox="0 0 740 582" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">单周期数据传输逻辑对比</title>
+  <desc id="description">EtherCAT 帧逐站读写后沿链路返回。PROFINET 控制器和多个设备经交换机分别交换过程数据。gLink-II 示意两个控制单元之间可用的两条环路径。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .note { font-size: 17px; fill: #45586c; }
+    .label { text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #f5f8fc; stroke: #c4d2e0; }
+    .controller { fill: #e0ecff; stroke: #4271ad; }
+    .device { fill: #e0f3ec; stroke: #317b65; }
+    .switch { fill: #f0e9fb; stroke: #754d9d; }
+    .out, .back, .exchange { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .out { stroke: #27609f; marker-end: url(#blue); }
+    .back { stroke: #91412a; stroke-dasharray: 7 5; marker-end: url(#rust); }
+    .exchange { stroke: #45586c; marker-start: url(#gray); marker-end: url(#gray); }
+  </style>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#27609f"/>
+    </marker>
+    <marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#91412a"/>
+    </marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#45586c"/>
+    </marker>
+  </defs>
+  <rect width="740" height="582" fill="#fff"/>
+  <g transform="translate(12 12)">
+    <rect class="panel" width="716" height="161" rx="12"/>
+    <text class="heading" x="22" y="35">EtherCAT · 帧经过各站时读写</text>
+    <path class="out" d="M 154 77 H 188"/>
+    <path class="out" d="M 322 77 H 356"/>
+    <path class="out" d="M 490 77 H 524"/>
+    <path class="back" d="M 592 97 V 117 H 88 V 98"/>
+    <rect class="controller" x="22" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="190" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="358" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="526" y="58" width="132" height="38" rx="6"/>
+    <text class="label" x="88" y="77">主站发帧</text>
+    <text class="label" x="256" y="77">从站 A 读写</text>
+    <text class="label" x="424" y="77">从站 B 读写</text>
+    <text class="label" x="592" y="77">末端站读写</text>
+    <text class="note" x="22" y="145">虚线表示帧折回后沿原链路返回主站。</text>
+  </g>
+  <g transform="translate(12 185)">
+    <rect class="panel" width="716" height="185" rx="12"/>
+    <text class="heading" x="22" y="35">PROFINET · 按设备交换过程数据</text>
+    <path class="exchange" d="M 179 103 H 252"/>
+    <path class="exchange" d="M 420 93 H 462 L 482 62 H 520"/>
+    <path class="exchange" d="M 420 113 H 462 L 482 143 H 520"/>
+    <rect class="controller" x="22" y="84" width="156" height="38" rx="6"/>
+    <rect class="switch" x="254" y="84" width="164" height="38" rx="6"/>
+    <rect class="device" x="522" y="45" width="172" height="34" rx="6"/>
+    <rect class="device" x="522" y="126" width="172" height="34" rx="6"/>
+    <text class="label" x="100" y="103">IO Controller</text>
+    <text class="label" x="336" y="103">工业交换机</text>
+    <text class="label" x="608" y="62">IO Device A</text>
+    <text class="label" x="608" y="143">IO Device B</text>
+    <text class="note" x="22" y="150">控制器提供输出，设备提供输入。</text>
+    <text class="note" x="22" y="172">IRT 按工程配置使用预留的传输时窗。</text>
+  </g>
+  <g transform="translate(12 382)">
+    <rect class="panel" width="716" height="188" rx="12"/>
+    <text class="heading" x="22" y="35">gLink-II · 环上的控制器间数据路径</text>
+    <path class="out" d="M 175 85 H 202 V 62 H 513 V 85 H 539"/>
+    <path class="back" d="M 175 107 H 202 V 133 H 513 V 107 H 539"/>
+    <rect class="controller" x="22" y="77" width="152" height="38" rx="6"/>
+    <rect class="controller" x="542" y="77" width="152" height="38" rx="6"/>
+    <text class="label" x="98" y="96">控制器 A</text>
+    <text class="label" x="618" y="96">控制器 B</text>
+    <text class="note label" x="358" y="85">环路径 1</text>
+    <text class="note label" x="358" y="111">环路径 2</text>
+    <text class="note" x="22" y="165">两条线示意环的两个方向。实际发送与冗余策略按设备确认。</text>
+  </g>
+</svg>

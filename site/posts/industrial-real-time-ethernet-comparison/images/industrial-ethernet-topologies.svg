@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="546" viewBox="0 0 740 546" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">EtherCAT、PROFINET 与 gLink-II 的典型拓扑</title>
+  <desc id="description">EtherCAT 从主站开始逐站串接，可选电缆冗余虚线接回主站第二口。PROFINET 控制器和设备接到交换机。gLink-II 的两个控制器和两个轴模块组成闭合环。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .note { font-size: 17px; fill: #45586c; }
+    .label { text-anchor: middle; dominant-baseline: central; }
+    .panel { fill: #f5f8fc; stroke: #c4d2e0; }
+    .controller { fill: #e0ecff; stroke: #4271ad; }
+    .device { fill: #e0f3ec; stroke: #317b65; }
+    .switch { fill: #f0e9fb; stroke: #754d9d; }
+    .link { fill: none; stroke: #45586c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .optional { stroke: #4271ad; stroke-dasharray: 7 5; }
+  </style>
+  <rect width="740" height="546" fill="#fff"/>
+  <g transform="translate(12 12)">
+    <rect class="panel" width="716" height="151" rx="12"/>
+    <text class="heading" x="22" y="35">EtherCAT · 线型串接</text>
+    <path class="link" d="M 154 77 H 190 M 322 77 H 358 M 490 77 H 526"/>
+    <path class="link optional" d="M 592 96 V 112 H 88 V 96"/>
+    <rect class="controller" x="22" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="190" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="358" y="58" width="132" height="38" rx="6"/>
+    <rect class="device" x="526" y="58" width="132" height="38" rx="6"/>
+    <text class="label" x="88" y="77">主站</text>
+    <text class="label" x="256" y="77">从站 A</text>
+    <text class="label" x="424" y="77">从站 B</text>
+    <text class="label" x="592" y="77">末端从站</text>
+    <text class="note" x="22" y="137">虚线为可选电缆冗余链路，从末端 OUT 接回主站第二网口。</text>
+  </g>
+  <g transform="translate(12 175)">
+    <rect class="panel" width="716" height="177" rx="12"/>
+    <text class="heading" x="22" y="35">PROFINET · 星型交换网络</text>
+    <path class="link" d="M 178 103 H 254 M 418 92 H 461 L 482 62 H 522 M 418 103 H 522 M 418 114 H 461 L 482 144 H 522"/>
+    <rect class="controller" x="22" y="84" width="156" height="38" rx="6"/>
+    <rect class="switch" x="254" y="84" width="164" height="38" rx="6"/>
+    <rect class="device" x="522" y="45" width="172" height="34" rx="6"/>
+    <rect class="device" x="522" y="86" width="172" height="34" rx="6"/>
+    <rect class="device" x="522" y="127" width="172" height="34" rx="6"/>
+    <text class="label" x="100" y="103">IO Controller</text>
+    <text class="label" x="336" y="103">工业交换机</text>
+    <text class="label" x="608" y="62">远程 I/O</text>
+    <text class="label" x="608" y="103">伺服驱动器</text>
+    <text class="label" x="608" y="144">变频器</text>
+    <text class="note" x="22" y="155">换用 IRT 时，核对转发路径上的设备和端口能力。</text>
+  </g>
+  <g transform="translate(12 364)">
+    <rect class="panel" width="716" height="170" rx="12"/>
+    <text class="heading" x="22" y="35">gLink-II · 对等环网</text>
+    <path class="link" d="M 100 70 H 616 V 126 H 100 Z"/>
+    <rect class="controller" x="22" y="51" width="156" height="38" rx="6"/>
+    <rect class="controller" x="22" y="107" width="156" height="38" rx="6"/>
+    <rect class="device" x="538" y="51" width="156" height="38" rx="6"/>
+    <rect class="device" x="538" y="107" width="156" height="38" rx="6"/>
+    <text class="label" x="100" y="70">控制器 A</text>
+    <text class="label" x="100" y="126">控制器 B</text>
+    <text class="label" x="616" y="70">轴模块 A</text>
+    <text class="label" x="616" y="126">轴模块 B</text>
+    <text class="note label" x="358" y="98">两个控制器和轴模块接入同一闭合环路</text>
+  </g>
+</svg>
