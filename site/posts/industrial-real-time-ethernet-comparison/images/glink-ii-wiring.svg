@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="506" viewBox="0 0 720 506" role="img" aria-labelledby="title description">
+  <title id="title">固高 gLink-II 网口接线</title>
+  <desc id="description">GVN 的 A 口接首模块输入，各模块输出接下一级输入，末模块输出接回 B 口形成通用 gLink-II 环。GVN 默认 C 口接高速 gLink-II 设备，D 口接 EtherCAT 首站 IN。</desc>
+  <style>
+    text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .name { font-weight: 700; text-anchor: middle; }
+    .port { font-size: 18px; font-weight: 600; }
+    .right { text-anchor: end; }
+    .note { fill: #45586c; }
+    .panel { fill: #f5f8fc; stroke: #c4d2e0; }
+    .controller { fill: #e0ecff; stroke: #4271ad; }
+    .device { fill: #e0f3ec; stroke: #317b65; }
+    .cable { fill: none; stroke: #405971; stroke-width: 3; stroke-linejoin: round; }
+  </style>
+  <rect width="720" height="506" fill="#fff"/>
+  <g transform="translate(12 12)">
+    <rect class="panel" width="696" height="248" rx="12"/>
+    <text class="heading" x="20" y="35">GVN · 通用 gLink-II 环</text>
+    <path class="cable" d="M190 96 H59 V175 H100 M293 175 H403 M596 175 H637 V96 H506"/>
+    <rect class="controller" x="190" y="53" width="316" height="58" rx="7"/>
+    <rect class="device" x="100" y="130" width="193" height="59" rx="7"/>
+    <rect class="device" x="403" y="130" width="193" height="59" rx="7"/>
+    <text class="name" x="348" y="77">GVN 控制卡</text>
+    <text class="port" x="199" y="102">网口 A</text>
+    <text class="port right" x="497" y="102">网口 B</text>
+    <text class="name" x="196.5" y="154">首个轴模块</text>
+    <text class="port" x="109" y="181">输入</text>
+    <text class="port right" x="284" y="181">输出</text>
+    <text class="name" x="499.5" y="154">末个轴模块</text>
+    <text class="port" x="412" y="181">输入</text>
+    <text class="port right" x="587" y="181">输出</text>
+    <text class="note" x="22" y="225">需要增加模块时，在首末模块之间按输出 → 输入串接。</text>
+  </g>
+  <g transform="translate(12 272)">
+    <rect class="panel" width="696" height="222" rx="12"/>
+    <text class="heading" x="20" y="35">GVN · 网口 C、D 的默认用途</text>
+    <path class="cable" d="M250 86 H405 M250 145 H405"/>
+    <rect class="controller" x="22" y="54" width="228" height="119" rx="7"/>
+    <rect class="device" x="405" y="59" width="265" height="54" rx="7"/>
+    <rect class="device" x="405" y="118" width="265" height="54" rx="7"/>
+    <text class="name" x="96" y="121">GVN 控制卡</text>
+    <text class="port right" x="241" y="92">网口 C</text>
+    <text class="port right" x="241" y="151">网口 D</text>
+    <text class="name" x="538" y="93">高速 gLink-II 设备链</text>
+    <text class="port" x="414" y="151">IN</text>
+    <text class="name" x="543" y="152">EtherCAT 首站</text>
+    <text class="note" x="22" y="201">GVC 的通用 gLink-II 与 EtherCAT 共用一个物理口。</text>
+  </g>
+</svg>

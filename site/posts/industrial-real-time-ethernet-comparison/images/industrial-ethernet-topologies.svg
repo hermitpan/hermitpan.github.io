@@ -1,62 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="546" viewBox="0 0 740 546" role="img" aria-labelledby="title description" xml:lang="zh-CN">
-  <title id="title">EtherCAT、PROFINET 与 gLink-II 的典型拓扑</title>
-  <desc id="description">EtherCAT 从主站开始逐站串接，可选电缆冗余虚线接回主站第二口。PROFINET 控制器和设备接到交换机。gLink-II 的两个控制器和两个轴模块组成闭合环。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" role="img" aria-labelledby="title description">
+  <title id="title">EtherCAT 网口接线</title>
+  <desc id="description">主站接首站 IN，随后各站 OUT 接下一站 IN。单口线型的末站 OUT 留空。电缆冗余把末站 OUT 接回主站 Port B。CU1123 的 X1 接上游，X2 和 X3 分别接两条支路的首站 IN。</desc>
   <style>
     text { font: 19px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
-    .heading { font-size: 24px; font-weight: 700; }
-    .note { font-size: 17px; fill: #45586c; }
-    .label { text-anchor: middle; dominant-baseline: central; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .name { font-weight: 700; text-anchor: middle; }
+    .port { font-size: 18px; font-weight: 600; }
+    .right { text-anchor: end; }
+    .note { fill: #45586c; }
     .panel { fill: #f5f8fc; stroke: #c4d2e0; }
     .controller { fill: #e0ecff; stroke: #4271ad; }
     .device { fill: #e0f3ec; stroke: #317b65; }
-    .switch { fill: #f0e9fb; stroke: #754d9d; }
-    .link { fill: none; stroke: #45586c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    .optional { stroke: #4271ad; stroke-dasharray: 7 5; }
+    .junction { fill: #f0e9fb; stroke: #754d9d; }
+    .cable { fill: none; stroke: #405971; stroke-width: 3; stroke-linejoin: round; }
+    .open { fill: #fff; stroke: #405971; stroke-width: 2; }
   </style>
-  <rect width="740" height="546" fill="#fff"/>
+  <rect width="720" height="640" fill="#fff"/>
   <g transform="translate(12 12)">
-    <rect class="panel" width="716" height="151" rx="12"/>
-    <text class="heading" x="22" y="35">EtherCAT · 线型串接</text>
-    <path class="link" d="M 154 77 H 190 M 322 77 H 358 M 490 77 H 526"/>
-    <path class="link optional" d="M 592 96 V 112 H 88 V 96"/>
-    <rect class="controller" x="22" y="58" width="132" height="38" rx="6"/>
-    <rect class="device" x="190" y="58" width="132" height="38" rx="6"/>
-    <rect class="device" x="358" y="58" width="132" height="38" rx="6"/>
-    <rect class="device" x="526" y="58" width="132" height="38" rx="6"/>
-    <text class="label" x="88" y="77">主站</text>
-    <text class="label" x="256" y="77">从站 A</text>
-    <text class="label" x="424" y="77">从站 B</text>
-    <text class="label" x="592" y="77">末端从站</text>
-    <text class="note" x="22" y="137">虚线为可选电缆冗余链路，从末端 OUT 接回主站第二网口。</text>
+    <rect class="panel" width="696" height="154" rx="12"/>
+    <text class="heading" x="20" y="35">EtherCAT · 单口线型</text>
+    <path class="cable" d="M142 98 H179 M318 98 H355 M494 98 H531"/>
+    <rect class="controller" x="22" y="53" width="120" height="59" rx="7"/>
+    <rect class="device" x="179" y="53" width="139" height="59" rx="7"/>
+    <rect class="device" x="355" y="53" width="139" height="59" rx="7"/>
+    <rect class="device" x="531" y="53" width="139" height="59" rx="7"/>
+    <text class="name" x="82" y="77">主站</text>
+    <text class="port right" x="134" y="104">EtherCAT</text>
+    <text class="name" x="248.5" y="77">从站 1</text>
+    <text class="port" x="188" y="104">IN</text>
+    <text class="port right" x="309" y="104">OUT</text>
+    <text class="name" x="424.5" y="77">从站 2</text>
+    <text class="port" x="364" y="104">IN</text>
+    <text class="port right" x="485" y="104">OUT</text>
+    <text class="name" x="600.5" y="77">从站 3</text>
+    <text class="port" x="540" y="104">IN</text>
+    <text class="port right" x="661" y="104">OUT</text>
+    <circle class="open" cx="670" cy="98" r="4"/>
+    <text class="note" x="22" y="139">末站 OUT 留空，帧由末端 ESC 折返回主站。</text>
   </g>
-  <g transform="translate(12 175)">
-    <rect class="panel" width="716" height="177" rx="12"/>
-    <text class="heading" x="22" y="35">PROFINET · 星型交换网络</text>
-    <path class="link" d="M 178 103 H 254 M 418 92 H 461 L 482 62 H 522 M 418 103 H 522 M 418 114 H 461 L 482 144 H 522"/>
-    <rect class="controller" x="22" y="84" width="156" height="38" rx="6"/>
-    <rect class="switch" x="254" y="84" width="164" height="38" rx="6"/>
-    <rect class="device" x="522" y="45" width="172" height="34" rx="6"/>
-    <rect class="device" x="522" y="86" width="172" height="34" rx="6"/>
-    <rect class="device" x="522" y="127" width="172" height="34" rx="6"/>
-    <text class="label" x="100" y="103">IO Controller</text>
-    <text class="label" x="336" y="103">工业交换机</text>
-    <text class="label" x="608" y="62">远程 I/O</text>
-    <text class="label" x="608" y="103">伺服驱动器</text>
-    <text class="label" x="608" y="144">变频器</text>
-    <text class="note" x="22" y="155">换用 IRT 时，核对转发路径上的设备和端口能力。</text>
+  <g transform="translate(12 178)">
+    <rect class="panel" width="696" height="228" rx="12"/>
+    <text class="heading" x="20" y="35">EtherCAT · 双口电缆冗余</text>
+    <path class="cable" d="M198 96 H58 V171 H96 M235 171 H279 M418 171 H462 M601 171 H638 V96 H498"/>
+    <rect class="controller" x="198" y="53" width="300" height="58" rx="7"/>
+    <rect class="device" x="96" y="126" width="139" height="59" rx="7"/>
+    <rect class="device" x="279" y="126" width="139" height="59" rx="7"/>
+    <rect class="device" x="462" y="126" width="139" height="59" rx="7"/>
+    <text class="name" x="348" y="77">同一台主站</text>
+    <text class="port" x="207" y="102">Port A</text>
+    <text class="port right" x="489" y="102">Port B</text>
+    <text class="name" x="165.5" y="150">从站 1</text>
+    <text class="port" x="105" y="177">IN</text>
+    <text class="port right" x="226" y="177">OUT</text>
+    <text class="name" x="348.5" y="150">从站 2</text>
+    <text class="port" x="288" y="177">IN</text>
+    <text class="port right" x="409" y="177">OUT</text>
+    <text class="name" x="531.5" y="150">从站 3</text>
+    <text class="port" x="471" y="177">IN</text>
+    <text class="port right" x="592" y="177">OUT</text>
+    <text class="note" x="22" y="212">启用主站电缆冗余，末站 OUT 接回 Port B。</text>
   </g>
-  <g transform="translate(12 364)">
-    <rect class="panel" width="716" height="170" rx="12"/>
-    <text class="heading" x="22" y="35">gLink-II · 对等环网</text>
-    <path class="link" d="M 100 70 H 616 V 126 H 100 Z"/>
-    <rect class="controller" x="22" y="51" width="156" height="38" rx="6"/>
-    <rect class="controller" x="22" y="107" width="156" height="38" rx="6"/>
-    <rect class="device" x="538" y="51" width="156" height="38" rx="6"/>
-    <rect class="device" x="538" y="107" width="156" height="38" rx="6"/>
-    <text class="label" x="100" y="70">控制器 A</text>
-    <text class="label" x="100" y="126">控制器 B</text>
-    <text class="label" x="616" y="70">轴模块 A</text>
-    <text class="label" x="616" y="126">轴模块 B</text>
-    <text class="note label" x="358" y="98">两个控制器和轴模块接入同一闭合环路</text>
+  <g transform="translate(12 418)">
+    <rect class="panel" width="696" height="210" rx="12"/>
+    <text class="heading" x="20" y="35">EtherCAT · 专用分支器</text>
+    <path class="cable" d="M180 108 H236 M422 94 H459 V76 H508 M422 130 H459 V145 H508"/>
+    <rect class="controller" x="22" y="83" width="158" height="50" rx="7"/>
+    <rect class="junction" x="236" y="69" width="186" height="83" rx="7"/>
+    <rect class="device" x="508" y="51" width="162" height="50" rx="7"/>
+    <rect class="device" x="508" y="120" width="162" height="50" rx="7"/>
+    <text class="name" x="101" y="115">上游 EtherCAT</text>
+    <text class="name" x="329" y="117">CU1123</text>
+    <text class="port" x="245" y="114">X1</text>
+    <text class="port right" x="413" y="100">X2</text>
+    <text class="port right" x="413" y="136">X3</text>
+    <text class="port" x="517" y="82">IN</text>
+    <text class="name" x="603" y="83">支路 1 首站</text>
+    <text class="port" x="517" y="151">IN</text>
+    <text class="name" x="603" y="152">支路 2 首站</text>
+    <text class="note" x="22" y="194">每条支路从首站 OUT 继续串接，末站 OUT 留空。</text>
   </g>
 </svg>
