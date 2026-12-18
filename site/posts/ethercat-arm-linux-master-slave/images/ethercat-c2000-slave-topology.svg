@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">LAN9252 与 C2000 DSP 从站设计</title>
+  <desc id="description">LAN9252 接两路 EtherCAT 网口及 SII EEPROM。C2000 DSP 作为 SPI 主机访问 LAN9252，处理从站协议及控制逻辑。IRQ 及可选 SYNC0 从 ESC 接到 DSP，ADC 采集输入，ePWM 驱动输出。</desc>
+  <style>
+    text { font: 18px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .label { font-size: 20px; font-weight: 700; }
+    .note { font-size: 16px; fill: #45586c; }
+    .center { text-anchor: middle; }
+    .panel { fill: #f5f8fc; stroke: #c4d2e0; }
+    .esc { fill: #e0f3ec; stroke: #317b65; }
+    .dsp { fill: #e0ecff; stroke: #4271ad; }
+    .link { fill: none; stroke: #45586c; stroke-width: 2.4; stroke-linecap: round; }
+    .both { marker-start: url(#arrow); marker-end: url(#arrow); }
+    .to { marker-end: url(#arrow); }
+    .optional { stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#45586c"/>
+    </marker>
+  </defs>
+  <rect width="800" height="480" fill="#fff"/>
+  <text class="heading" x="24" y="37">LAN9252 + C2000 DSP 从站设计</text>
+  <path class="link" d="M89 108 V156 M211 108 V156"/>
+  <rect class="panel" x="32" y="57" width="114" height="51" rx="8"/>
+  <text class="center" x="89" y="79">Port 0</text>
+  <text class="note center" x="89" y="100">上游 RJ45</text>
+  <rect class="panel" x="154" y="57" width="114" height="51" rx="8"/>
+  <text class="center" x="211" y="79">Port 1</text>
+  <text class="note center" x="211" y="100">下游 RJ45</text>
+  <rect class="panel" x="42" y="120" width="94" height="24" rx="4"/>
+  <text class="note center" x="89" y="138">磁性器件</text>
+  <rect class="panel" x="164" y="120" width="94" height="24" rx="4"/>
+  <text class="note center" x="211" y="138">磁性器件</text>
+  <path class="link to" d="M650 117 V151"/>
+  <rect class="panel" x="524" y="57" width="252" height="60" rx="8"/>
+  <text class="label" x="542" y="82">故障输入</text>
+  <text class="note" x="542" y="105">接 ePWM Trip Zone</text>
+  <rect class="esc" x="24" y="156" width="252" height="176" rx="10"/>
+  <text class="label" x="42" y="187">LAN9252 · 外置 ESC</text>
+  <text x="42" y="216">两路 100BASE-TX PHY</text>
+  <text x="42" y="243">EtherCAT 帧处理</text>
+  <text class="note" x="42" y="275">SM2 · RxPDO 过程输出区</text>
+  <text class="note" x="42" y="300">SM3 · TxPDO 过程输入区</text>
+  <rect class="dsp" x="524" y="156" width="252" height="176" rx="10"/>
+  <text class="label" x="542" y="187">C2000 DSP · 业务主控</text>
+  <text class="note" x="542" y="213">TMS320F28P650DK 示例</text>
+  <text x="542" y="243">SPI 主机 / PDI 驱动</text>
+  <text x="542" y="270">SSC 从站协议栈</text>
+  <text x="542" y="297">采样、PWM、看门狗</text>
+  <text class="center" x="400" y="185">SPI / PDI</text>
+  <text class="note center" x="400" y="209">SCK · MOSI · MISO · CS#</text>
+  <path class="link both" d="M284 223 H516"/>
+  <text class="note center" x="400" y="251">IRQ · 从站事件</text>
+  <path class="link to" d="M284 261 H516"/>
+  <text class="note center" x="400" y="291">SYNC0 · 可选 DC 同步</text>
+  <path class="link to optional" d="M284 301 H516"/>
+  <text class="note" x="161" y="363">I²C</text>
+  <path class="link both" d="M150 337 V381"/>
+  <path class="link to" d="M560 381 V337"/>
+  <path class="link to" d="M704 337 V381"/>
+  <rect class="panel" x="24" y="386" width="252" height="68" rx="8"/>
+  <text class="label" x="42" y="415">SII EEPROM</text>
+  <text class="note" x="42" y="439">ESC 启动配置与从站标识</text>
+  <rect class="panel" x="493" y="386" width="134" height="68" rx="8"/>
+  <text class="label center" x="560" y="415">模拟量输入</text>
+  <text class="note center" x="560" y="439">接 DSP ADC</text>
+  <rect class="panel" x="632" y="386" width="144" height="68" rx="8"/>
+  <text class="label center" x="704" y="415">驱动与负载</text>
+  <text class="note center" x="704" y="439">ePWM / 故障关断</text>
+</svg>

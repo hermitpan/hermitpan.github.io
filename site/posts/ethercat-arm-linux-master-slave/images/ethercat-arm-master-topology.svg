@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="477" viewBox="0 0 800 477" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">ARM Linux EtherCAT 主站设计</title>
+  <desc id="description">应用的周期任务调用 SOEM，经 AF_PACKET 原始套接字、Linux MAC 驱动和 PHY，从专用 RJ45 收发二层帧。管理口或串口单独连接工程机。</desc>
+  <style>
+    text { font: 18px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #152638; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .label { font-size: 20px; font-weight: 700; }
+    .note { font-size: 16px; fill: #45586c; }
+    .master { fill: #e0ecff; stroke: #4271ad; }
+    .panel { fill: #f5f8fc; stroke: #c4d2e0; }
+    .link { stroke: #4271ad; stroke-width: 2.5; marker-start: url(#arrow); marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4271ad"/>
+    </marker>
+  </defs>
+  <rect width="800" height="477" fill="#fff"/>
+  <text class="heading" x="24" y="37">ARM Linux EtherCAT 主站设计</text>
+  <path class="link" d="M253 114 V136"/>
+  <path class="link" d="M253 198 V220"/>
+  <path class="link" d="M253 282 V304"/>
+  <path class="link" d="M253 366 V388"/>
+  <rect class="master" x="24" y="52" width="458" height="62" rx="8"/>
+  <text class="label" x="43" y="78">应用周期任务 · 台架 10 ms</text>
+  <text class="note" x="43" y="100">写输出 PDO，读输入 PDO，比较 WKC</text>
+  <rect class="master" x="24" y="136" width="458" height="62" rx="8"/>
+  <text class="label" x="43" y="162">SOEM 主站库</text>
+  <text class="note" x="43" y="184">扫描从站、配置映射、切换状态、收发过程数据</text>
+  <rect class="master" x="24" y="220" width="458" height="62" rx="8"/>
+  <text class="label" x="43" y="246">Linux · AF_PACKET / SOCK_RAW</text>
+  <text class="note" x="43" y="268">绑定 EtherCAT 专用网口，收发 0x88A4 二层帧</text>
+  <rect class="master" x="24" y="304" width="458" height="62" rx="8"/>
+  <text class="label" x="43" y="330">板载 MAC + PHY</text>
+  <text class="note" x="43" y="352">板级 BSP 驱动、物理链路</text>
+  <rect class="master" x="24" y="388" width="458" height="62" rx="8"/>
+  <text class="label" x="43" y="414">专用 RJ45 ⇄ 从站 1 的 Port 0</text>
+  <text class="note" x="43" y="436">同一条网线发送并接收返回帧</text>
+  <rect class="panel" x="504" y="52" width="272" height="146" rx="8"/>
+  <text class="label" x="523" y="80">周期任务观测点</text>
+  <text x="523" y="110">WKC · 核对过程数据交换</text>
+  <text x="523" y="138">唤醒迟到 · 看调度延迟</text>
+  <text x="523" y="166">交换耗时 · 看发送到接收</text>
+  <rect class="panel" x="504" y="304" width="272" height="146" rx="8"/>
+  <text class="label" x="523" y="332">独立管理通道</text>
+  <text x="523" y="364">管理网口 → SSH</text>
+  <text x="523" y="392">或调试串口 → 终端</text>
+  <text class="note" x="523" y="423">连接工程机，部署程序和查看日志</text>
+</svg>
