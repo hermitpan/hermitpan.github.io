@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-labelledby="title desc">
+  <title id="title">跨网段转发：每跳换帧，IP 地址不变</title>
+  <desc id="desc">开发板 A 的 IP 是 192.168.50.10，服务器 B 的 IP 是 192.168.60.20。路由器 R 收到第一跳以太网帧，递减 IPv4 TTL，再从另一接口封装第二跳以太网帧。两跳源和目的 IP 相同，但 MAC 地址分别是 A 到 R 左口、R 右口到 B。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#526b83"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="346" rx="16" fill="#f7fafc" stroke="#d9e2ec"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#102a43">
+    <text x="380" y="44" font-size="27" font-weight="700">跨网段转发：每跳换帧，IP 地址不变</text>
+    <rect x="28" y="75" width="190" height="65" rx="10" fill="#e8f2fa" stroke="#95b5d0"/>
+    <rect x="285" y="75" width="190" height="65" rx="10" fill="#eef0f9" stroke="#aaaecb"/>
+    <rect x="542" y="75" width="190" height="65" rx="10" fill="#e8f2fa" stroke="#95b5d0"/>
+    <g font-size="20" font-weight="700">
+      <text x="123" y="103">开发板 A</text>
+      <text x="380" y="103">路由器 R</text>
+      <text x="637" y="103">服务器 B</text>
+    </g>
+    <g font-size="16" fill="#405872">
+      <text x="123" y="125">192.168.50.10</text>
+      <text x="380" y="125">左口收帧 · 右口发帧</text>
+      <text x="637" y="125">192.168.60.20</text>
+    </g>
+    <g fill="none" stroke="#526b83" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M225 108h51"/>
+      <path d="M482 108h51"/>
+    </g>
+    <rect x="28" y="165" width="340" height="100" rx="10" fill="#eaf5fd" stroke="#95b5d0"/>
+    <rect x="392" y="165" width="340" height="100" rx="10" fill="#e7f5ee" stroke="#88b59f"/>
+    <g font-size="19" font-weight="700">
+      <text x="198" y="194">第一跳：A → R</text>
+      <text x="562" y="194">第二跳：R → B</text>
+    </g>
+    <g font-size="18">
+      <text x="198" y="223">MAC：A → R 左口</text>
+      <text x="562" y="223">MAC：R 右口 → B</text>
+      <text x="198" y="248">TTL：64（示例）</text>
+      <text x="562" y="248">TTL：63（示例）</text>
+    </g>
+    <rect x="28" y="286" width="704" height="40" rx="10" fill="#eef0f9" stroke="#aaaecb"/>
+    <text x="380" y="312" font-size="19" font-weight="700">两跳的 IP 地址相同：192.168.50.10 → 192.168.60.20</text>
+  </g>
+</svg>
