@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 486" role="img" aria-labelledby="title desc">
+  <title id="title">接收端从哪里获得采样时钟？</title>
+  <desc id="desc">PCIe 一条 Lane 的两对差分线分别传输两个方向的数据，双方各自使用 CDR 恢复采样时钟。源同步 LVDS 示例中，转换器同时发送多对数据和一对 DCO，由 FPGA 以 DCO 采样。</desc>
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0e7490"/>
+    </marker>
+    <marker id="clock-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a5319"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="484" rx="20" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-family="Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" fill="#172b43">
+    <text x="24" y="38" font-size="25" font-weight="700">接收端从哪里获得采样时钟？</text>
+    <text x="25" y="64" font-size="15" fill="#455973">每条箭头代表单向信号路径；标注「一对」的路径对应一组差分走线。</text>
+
+    <rect x="24" y="82" width="752" height="181" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="43" y="97" width="27" height="27" rx="6" fill="#0e7490"/>
+    <text x="56.5" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">A</text>
+    <text x="81" y="117" font-size="20" font-weight="700">PCIe：一条 Lane，嵌入时钟</text>
+    <rect x="43" y="138" width="174" height="83" rx="10" fill="#eef9fa" stroke="#8abcc8"/>
+    <rect x="583" y="138" width="174" height="83" rx="10" fill="#eef9fa" stroke="#8abcc8"/>
+    <g text-anchor="middle">
+      <text x="130" y="174" font-size="18" font-weight="700">Root Port PHY</text>
+      <text x="130" y="199" font-size="15" fill="#455973">本地接收端有 CDR</text>
+      <text x="670" y="174" font-size="18" font-weight="700">Endpoint PHY</text>
+      <text x="670" y="199" font-size="15" fill="#455973">本地接收端有 CDR</text>
+      <text x="400" y="150" font-size="15" fill="#0e637a">TX → RX：一对差分线</text>
+      <text x="400" y="216" font-size="15" fill="#0e637a">RX ← TX：另一对差分线</text>
+    </g>
+    <path d="M217 162H580" stroke="#0e7490" stroke-width="3" marker-end="url(#data-arrow)"/>
+    <path d="M583 195H220" stroke="#0e7490" stroke-width="3" marker-end="url(#data-arrow)"/>
+    <text x="43" y="245" font-size="15" fill="#455973">接收端靠 CDR 从各自收到的信号中恢复采样时钟；板级 REFCLK 按时钟架构另接。</text>
+
+    <rect x="24" y="277" width="752" height="185" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="43" y="292" width="27" height="27" rx="6" fill="#9a5319"/>
+    <text x="56.5" y="311" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">B</text>
+    <text x="81" y="312" font-size="20" font-weight="700">源同步 LVDS：数据和时钟同行</text>
+    <rect x="43" y="333" width="174" height="87" rx="10" fill="#fff7ed" stroke="#cfab88"/>
+    <rect x="583" y="333" width="174" height="87" rx="10" fill="#fff7ed" stroke="#cfab88"/>
+    <g text-anchor="middle">
+      <text x="130" y="371" font-size="18" font-weight="700">ADC 输出端</text>
+      <text x="130" y="396" font-size="15" fill="#455973">送出数据和 DCO</text>
+      <text x="670" y="371" font-size="18" font-weight="700">FPGA 输入端</text>
+      <text x="670" y="396" font-size="15" fill="#455973">用 DCO 采样数据</text>
+      <text x="400" y="345" font-size="15" fill="#0e637a">DATA[0…N−1]：多对差分线</text>
+      <text x="400" y="397" font-size="15" fill="#8a4816">DCO：单独一对差分时钟线</text>
+    </g>
+    <path d="M217 357H580M217 370H580" stroke="#0e7490" stroke-width="3" marker-end="url(#data-arrow)"/>
+    <path d="M217 408H580" stroke="#9a5319" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#clock-arrow)"/>
+    <text x="43" y="443" font-size="15" fill="#455973">在 FPGA 引脚处核对各组 DATA 到 DCO 的到达时差（skew），验证采样窗口。</text>
+  </g>
+</svg>
