@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 485" width="720" height="485" role="img" aria-labelledby="title description">
+  <title id="title">嵌入式 Linux 以太网接收路径</title>
+  <desc id="description">MAC 和 DMA 将帧送入驱动接收队列，由 NAPI 轮询。原生 XDP 重定向的帧进入 AF_XDP，否则通过 XDP_PASS 进入普通内核收包路径；AF_PACKET 接收帧副本，TCP/IP 交付正常 Socket。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="720" height="485" rx="18" fill="#f8fafc"/>
+  <g fill="none" stroke="#475569" stroke-width="2">
+    <path d="M360 116v23" marker-end="url(#arrow)"/>
+    <path d="M360 202v23"/>
+    <path d="M360 225H146v42" marker-end="url(#arrow)"/>
+    <path d="M360 225h138v42" marker-end="url(#arrow)"/>
+    <path d="M498 326v26"/>
+    <path d="M498 352H341v34" marker-end="url(#arrow)"/>
+    <path d="M498 352h98v34" marker-end="url(#arrow)"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="214" y="56" width="292" height="60" rx="11" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="214" y="139" width="292" height="63" rx="11" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="32" y="267" width="228" height="86" rx="11" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="356" y="267" width="284" height="59" rx="11" fill="#e0e7ff" stroke="#6366f1"/>
+    <rect x="223" y="386" width="236" height="72" rx="11" fill="#e0e7ff" stroke="#6366f1"/>
+    <rect x="481" y="386" width="230" height="72" rx="11" fill="#e0e7ff" stroke="#6366f1"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <g font-size="22" font-weight="700">
+      <text x="360" y="35">以太网接收：帧在哪里交给应用？</text>
+      <text x="360" y="82">MAC / DMA → RX ring</text>
+      <text x="360" y="165">驱动 / NAPI → 原生 XDP</text>
+      <text x="146" y="299">AF_XDP / UMEM</text>
+      <text x="498" y="304">普通内核收包路径</text>
+      <text x="341" y="416">AF_PACKET</text>
+      <text x="596" y="416">TCP/IP Socket</text>
+    </g>
+    <g font-size="16">
+      <text x="360" y="104">驱动统计：队列丢弃与错误</text>
+      <text x="360" y="189">这里尚未进入普通协议栈</text>
+      <text x="155" y="251" text-anchor="start" fill="#115e59">XDP_REDIRECT</text>
+      <text x="507" y="251" text-anchor="start" fill="#3730a3">XDP_PASS</text>
+      <text x="146" y="325">按目标队列配置</text>
+      <text x="146" y="345">可用拷贝或零拷贝</text>
+      <text x="341" y="441">RX 复制到映射环</text>
+      <text x="596" y="441">协议处理后交付应用</text>
+    </g>
+  </g>
+</svg>

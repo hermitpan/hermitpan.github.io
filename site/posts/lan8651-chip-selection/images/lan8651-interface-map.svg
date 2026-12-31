@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="title desc">
+  <title id="title">LAN8651 接口分区</title>
+  <desc id="desc">主机通过 SPI、中断和可选复位连接 LAN8651。芯片内部含 TC6、MAC、10BASE-T1S PHY，TRXP 和 TRXN 通过总线接口网络接到单对双绞线。芯片另需要 3.3 V 供电、补偿电容、晶体、偏置电阻和接地。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#465e76"/>
+    </marker>
+  </defs>
+  <rect width="760" height="460" rx="24" fill="#eff4fa"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#182e46">
+    <text x="28" y="42" font-size="24" font-weight="700">板内是 SPI，线侧是 10BASE-T1S</text>
+    <text x="28" y="67" font-size="15" fill="#486178">LAN8651 裸片接口分区 · 不按物理引脚位置绘制</text>
+    <rect x="22" y="118" width="150" height="150" rx="15" fill="#fff" stroke="#a4bdd6"/>
+    <rect x="270" y="96" width="220" height="202" rx="17" fill="#173c60"/>
+    <rect x="598" y="118" width="140" height="150" rx="15" fill="#fff" stroke="#a4cec5"/>
+    <text x="97" y="158" text-anchor="middle" font-size="20" font-weight="700">MCU / Linux</text>
+    <text x="97" y="186" text-anchor="middle" font-size="15">TCP/IP · 应用</text>
+    <text x="97" y="214" text-anchor="middle" font-size="15">TC6 驱动</text>
+    <text x="380" y="128" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">LAN8651</text>
+    <g text-anchor="middle" font-size="16" font-weight="600">
+      <rect x="286" y="145" width="188" height="32" rx="8" fill="#def0fb"/>
+      <text x="380" y="167">SPI / OA TC6</text>
+      <rect x="286" y="185" width="188" height="32" rx="8" fill="#dce7fd"/>
+      <text x="380" y="207">以太网 MAC</text>
+      <rect x="286" y="225" width="188" height="48" rx="8" fill="#dff3ea"/>
+      <text x="380" y="254">T1S PHY · PLCA</text>
+    </g>
+    <g fill="none" stroke="#465e76" stroke-width="2">
+      <path d="M180 158H262" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M262 207H180" marker-end="url(#arrow)"/>
+      <path d="M180 253H262" marker-end="url(#arrow)"/>
+      <path d="M490 169H598m-108 19h108" stroke="#11766b"/>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#354f68">
+      <text x="221" y="145">SPI 四线</text>
+      <text x="221" y="195">IRQ_N</text>
+      <text x="221" y="240">RESET_N</text>
+      <text x="544" y="157">TRXP</text>
+      <text x="544" y="210">TRXN</text>
+    </g>
+    <text x="668" y="155" text-anchor="middle" font-size="21" font-weight="700">BIN</text>
+    <text x="668" y="183" text-anchor="middle" font-size="15">耦合与保护</text>
+    <text x="668" y="206" text-anchor="middle" font-size="15">连接器与端接</text>
+    <text x="668" y="240" text-anchor="middle" fill="#116356" font-size="15" font-weight="700">→ 单对双绞线</text>
+    <rect x="22" y="325" width="716" height="104" rx="15" fill="#fff" stroke="#b9ccdf"/>
+    <path d="M265 342v67m229-67v67" stroke="#c6d5e4"/>
+    <g font-size="17" font-weight="700">
+      <text x="43" y="358">3.3 V 电源</text>
+      <text x="285" y="358">LDO 补偿</text>
+      <text x="513" y="358">晶体、偏置与接地</text>
+    </g>
+    <g font-size="14" fill="#354f68">
+      <text x="43" y="385">VDDP / VDDA / VDDAU</text>
+      <text x="43" y="406">按参考设计各自去耦</text>
+      <text x="285" y="385">CCOMP → 4.7 µF 至地</text>
+      <text x="285" y="406">不能当电源输出</text>
+      <text x="513" y="385">25 MHz 晶体 · 12.4 kΩ 偏置电阻</text>
+      <text x="513" y="406">VSS 与裸露焊盘接地</text>
+    </g>
+  </g>
+</svg>

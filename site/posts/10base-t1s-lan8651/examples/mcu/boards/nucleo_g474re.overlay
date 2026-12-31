@@ -1,0 +1,44 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	t1s-indicators {
+		compatible = "gpio-leds";
+		t1s_led: status-led {
+			gpios = <&gpiob 10 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};
+
+&spi1 {
+	status = "okay";
+	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+
+	lan865x@0 {
+		compatible = "microchip,lan865x";
+		reg = <0>;
+		int-gpios = <&gpioa 8 GPIO_ACTIVE_LOW>;
+		rst-gpios = <&gpioa 9 GPIO_ACTIVE_LOW>;
+		spi-max-frequency = <15000000>;
+		local-mac-address = [02 00 00 00 00 20];
+		phy-handle = <&lan865x_phy>;
+
+		mdio {
+			compatible = "microchip,lan865x-mdio";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			lan865x_phy: ethernet-phy@0 {
+				compatible = "microchip,t1s-phy";
+				reg = <0>;
+				plca-enable;
+				plca-node-id = <1>;
+				plca-node-count = <2>;
+				plca-burst-count = <0>;
+				plca-burst-timer = <128>;
+				plca-to-timer = <32>;
+			};
+		};
+	};
+};

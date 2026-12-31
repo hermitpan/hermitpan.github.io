@@ -1,0 +1,13 @@
+LAN8651 module photograph and marking detail
+
+Source and attribution: weifengdq, embedded repository, LAN8651 section.
+https://github.com/weifengdq/embedded
+https://github.com/weifengdq/embedded/blob/main/README.assets/image-20260623113052528.png
+
+lan8651-board-photo.png is the unmodified original supplied alongside the detail.
+lan8651-b1-marking.png was made on 2026-12-25 by cropping the original at
+x=802, y=348, width=225, height=218 pixels, and rotating 90 degrees counterclockwise.
+
+The photograph and detail are distributed under the upstream repository's
+GNU General Public License, version 3. Full source license: lan8651-photo-gpl-3.0.txt
+https://github.com/weifengdq/embedded/blob/main/LICENSE

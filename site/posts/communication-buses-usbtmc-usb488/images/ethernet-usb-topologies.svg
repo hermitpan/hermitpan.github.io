@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 447" width="740" height="447" role="img" aria-labelledby="title desc">
+  <title id="title">交换式以太网与 USB 主机拓扑</title>
+  <desc id="desc">以太网节点通过独立的点对点链路接到交换机。USB 设备和 Hub 组成由唯一主机调度的树。</desc>
+  <rect width="740" height="447" rx="18" fill="#f8fafc"/>
+  <rect x="19" y="18" width="702" height="189" rx="15" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="19" y="220" width="702" height="208" rx="15" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <g fill="none" stroke-width="2.5">
+    <path d="M204 118h82m167 0h82m-165 26v17" stroke="#2563eb"/>
+    <path d="M209 310h76m161 0h39v-12h50m-50 12v61h50" stroke="#047857"/>
+  </g>
+  <g fill="#fff" stroke-width="1.4">
+    <g stroke="#3b82f6">
+      <rect x="40" y="91" width="164" height="53" rx="9"/><rect x="286" y="91" width="167" height="53" rx="9"/>
+      <rect x="535" y="91" width="164" height="53" rx="9"/><rect x="300" y="161" width="140" height="32" rx="7"/>
+    </g>
+    <g stroke="#059669">
+      <rect x="40" y="283" width="169" height="54" rx="9"/><rect x="285" y="283" width="161" height="54" rx="9"/>
+      <rect x="535" y="273" width="164" height="50" rx="9"/><rect x="535" y="347" width="164" height="48" rx="9"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+    <g font-size="22" font-weight="700">
+      <text x="370" y="54">以太网：每个端口的链路独立协商</text>
+      <text x="370" y="253">USB：设备通过 Hub 接入，事务由主机调度</text>
+    </g>
+    <g font-size="19" font-weight="650">
+      <text x="122" y="124">工控设备 A</text><text x="370" y="124">以太网交换机</text><text x="617" y="124">工控设备 B</text>
+      <text x="125" y="316">Linux 主机</text><text x="365" y="316">USB Hub</text>
+      <text x="617" y="304">USBTMC 仪器</text><text x="617" y="378">其他 USB 设备</text>
+    </g>
+    <g font-size="15" fill="#334155">
+      <text x="244" y="104">100M</text><text x="493" y="104">1000M</text><text x="370" y="182">工作站</text>
+      <text x="370" y="410">设备地址由主机分配；IN/OUT 方向相对于主机</text>
+    </g>
+  </g>
+</svg>

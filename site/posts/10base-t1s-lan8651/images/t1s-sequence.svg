@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 525" role="img" aria-labelledby="title desc">
+  <title id="title">UDP 控灯业务时序与两个超时</title>
+  <desc id="desc">Linux 在 ID 0 发送机会发 SET，MCU 校验后点亮灯，从一个 ID 1 发送机会回 STATE。Linux 等不到回复只能显示状态未知；MCU 不等 Linux 自己关灯。</desc>
+  <rect width="760" height="525" rx="24" fill="#f0f5fa"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#152c45">
+    <text x="28" y="42" font-size="23" font-weight="700">命令与状态是两个独立的 UDP 包</text>
+    <rect x="72" y="64" width="212" height="54" rx="11" fill="#143d65"/>
+    <rect x="476" y="64" width="212" height="54" rx="11" fill="#126357"/>
+    <g fill="#fff" font-size="19" font-weight="700" text-anchor="middle">
+      <text x="178" y="97">ARM Linux · ID 0</text><text x="582" y="97">STM32 · ID 1</text>
+    </g>
+    <path d="M178 118V375m404-257V375" stroke="#8fa9c0" stroke-width="2" stroke-dasharray="5 6"/>
+    <path d="M178 165h404m-11-7 11 7-11 7" fill="none" stroke="#143d65" stroke-width="2.5"/>
+    <text x="380" y="152" text-anchor="middle" font-size="18" font-weight="700">TO0：SET 1 · seq=42</text>
+    <rect x="461" y="190" width="242" height="75" rx="12" fill="#dff3ee"/>
+    <text x="582" y="220" text-anchor="middle" font-size="17" font-weight="700">校验请求 → 点亮 LED</text>
+    <text x="582" y="244" text-anchor="middle" font-size="15">从现在起计 3 秒</text>
+    <path d="M582 306H178m11-7-11 7 11 7" fill="none" stroke="#126357" stroke-width="2.5"/>
+    <text x="380" y="293" text-anchor="middle" font-size="18" font-weight="700">后续 TO1：STATE 1 · seq=42</text>
+    <rect x="64" y="323" width="228" height="48" rx="10" fill="#e2eefb"/>
+    <text x="178" y="353" text-anchor="middle" font-size="16">匹配到 seq=42 才确认结果</text>
+    <rect x="24" y="393" width="344" height="105" rx="14" fill="#fcebd7"/>
+    <rect x="392" y="393" width="344" height="105" rx="14" fill="#dff3ee"/>
+    <g font-size="17" font-weight="700">
+      <text x="43" y="428">Linux：约 1 秒没收到匹配响应</text>
+      <text x="411" y="428">STM32：3 秒没有新开灯命令</text>
+    </g>
+    <g font-size="16">
+      <text x="43" y="461">状态未知，不代表命令未执行</text>
+      <text x="411" y="461">本地关灯，不等待 Linux 确认</text>
+    </g>
+  </g>
+</svg>

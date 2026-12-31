@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="514" viewBox="0 0 780 514" role="img" aria-labelledby="title desc">
+  <title id="title">三条数据路径：映射环、UMEM 和核间共享缓冲</title>
+  <desc id="desc">PACKET_MMAP 从 skb 拷贝进映射环；AF_XDP 零拷贝时网卡对 UMEM 做 DMA，应用直接读取；RPMsg 通过共享缓冲交接消息，mailbox 或 IPI 用于通知。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="780" height="514" rx="18" fill="#f4f7fb"/>
+  <g font-family="system-ui, sans-serif" fill="#0f172a" text-anchor="middle">
+    <text x="390" y="35" font-size="22" font-weight="700">同样是共享缓冲，省掉的拷贝不同</text>
+    <rect x="20" y="54" width="740" height="128" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="390" y="82" font-size="18" font-weight="700">PACKET_MMAP · 网口接收</text>
+    <g fill="#fff" stroke="#2563eb">
+      <rect x="42" y="114" width="120" height="43" rx="7"/>
+      <rect x="236" y="114" width="120" height="43" rx="7"/>
+      <rect x="430" y="114" width="120" height="43" rx="7"/>
+      <rect x="624" y="114" width="114" height="43" rx="7"/>
+    </g>
+    <g font-size="16">
+      <text x="102" y="141">网卡</text><text x="296" y="141">驱动 / skb</text>
+      <text x="490" y="141">映射 RX 环</text><text x="681" y="141">采集应用</text>
+    </g>
+    <g stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M162 136H233"/><path d="M356 136H427"/><path d="M550 136H621"/>
+    </g>
+    <g font-size="12" fill="#334155">
+      <text x="199" y="125">DMA</text><text x="392" y="125">复制</text><text x="586" y="125">直接读环</text>
+    </g>
+    <rect x="20" y="195" width="740" height="129" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="390" y="224" font-size="18" font-weight="700">AF_XDP zerocopy · 网口接收</text>
+    <g fill="#fff" stroke="#047857">
+      <rect x="42" y="257" width="139" height="43" rx="7"/>
+      <rect x="320" y="257" width="140" height="43" rx="7"/>
+      <rect x="599" y="257" width="139" height="43" rx="7"/>
+    </g>
+    <g font-size="16">
+      <text x="111" y="284">网卡 / ZC 驱动</text><text x="390" y="284">UMEM 帧</text><text x="668" y="284">XSK 应用</text>
+    </g>
+    <g stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M181 278H317"/><path d="M460 278H596"/>
+    </g>
+    <g font-size="12" fill="#334155">
+      <text x="250" y="267">DMA 直达</text><text x="529" y="267">按描述符访问</text>
+    </g>
+    <rect x="20" y="337" width="740" height="157" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="390" y="366" font-size="18" font-weight="700">RPMsg · Linux 向实时核发送</text>
+    <g fill="#fff" stroke="#6d28d9">
+      <rect x="42" y="398" width="139" height="43" rx="7"/>
+      <rect x="307" y="398" width="166" height="43" rx="7"/>
+      <rect x="599" y="398" width="139" height="43" rx="7"/>
+    </g>
+    <g font-size="16">
+      <text x="111" y="425">Linux 字符设备</text><text x="390" y="425">共享缓冲 + vring</text><text x="668" y="425">远端固件 / RTOS</text>
+    </g>
+    <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M181 420H304"/><path d="M473 420H596"/>
+      <path d="M111 441V457H668V444" stroke-dasharray="6 5"/>
+    </g>
+    <g font-size="12" fill="#334155">
+      <text x="243" y="409">常规写入仍复制</text><text x="535" y="409">按队列取消息</text>
+      <text x="390" y="478">虚线：mailbox / IPI 等通知，业务载荷不在通知线上传输</text>
+    </g>
+  </g>
+</svg>

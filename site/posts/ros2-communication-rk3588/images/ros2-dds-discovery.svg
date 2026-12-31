@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="444" viewBox="0 0 740 444" role="img" aria-labelledby="title description">
+  <title id="title">ROS 2 的 DDS 发现、匹配与交付</title>
+  <desc id="description">发布方与订阅方的 DDS 参与者使用 SPDP 对等发现，使用 SEDP 交换端点，确认匹配后传输 RTPS 业务样本。订阅方执行器最后调度应用回调。</desc>
+  <defs>
+    <marker id="meta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#6352a0"/>
+    </marker>
+    <marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#0e7490"/>
+    </marker>
+  </defs>
+  <rect width="740" height="444" rx="18" fill="#f8fafc"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.6">
+    <path d="M153 95v230"/>
+    <path d="M587 95v259"/>
+  </g>
+  <g fill="#e0e7ff" stroke="#989ee1" stroke-width="1.2">
+    <rect x="33" y="57" width="240" height="39" rx="8"/>
+    <rect x="467" y="57" width="240" height="39" rx="8"/>
+  </g>
+  <g fill="none" stroke="#6352a0" stroke-width="2.2" stroke-dasharray="7 5" marker-start="url(#meta)" marker-end="url(#meta)">
+    <path d="M153 155h434"/>
+    <path d="M153 224h434"/>
+  </g>
+  <g fill="none" stroke="#0e7490" stroke-width="2.5" marker-end="url(#data)">
+    <path d="M153 312h434"/>
+    <path d="M587 325v29"/>
+  </g>
+  <rect x="456" y="354" width="262" height="65" rx="9" fill="#ccfbf1" stroke="#0f766e"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="370" y="36" font-size="23" font-weight="700">先发现参与者，再匹配端点，最后交付数据</text>
+    <g font-size="18" font-weight="650">
+      <text x="153" y="82">RK3588 · DDS 参与者</text>
+      <text x="587" y="82">工作站 · DDS 参与者</text>
+      <text x="370" y="141" fill="#503982">① SPDP · 互相发现参与者</text>
+      <text x="370" y="209" fill="#503982">② SEDP · 交换读写端点信息</text>
+      <text x="370" y="296" fill="#155e75">③ 匹配后：RTPS DATA 样本</text>
+      <text x="587" y="380">执行器取样并调度回调</text>
+    </g>
+    <g font-size="16" fill="#334155">
+      <text x="370" y="253">检查话题名、类型、请求与提供的 QoS</text>
+      <text x="587" y="405">能收到样本 ≠ 回调准时执行</text>
+    </g>
+  </g>
+</svg>

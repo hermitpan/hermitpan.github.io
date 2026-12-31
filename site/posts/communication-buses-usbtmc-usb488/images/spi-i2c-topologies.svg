@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 460" width="740" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">SPI 片选与 I²C 地址拓扑</title>
+  <desc id="desc">SPI 控制器以独立片选访问共用时钟和数据线的目标；I²C 使用上拉的 SDA 和 SCL，目标靠不同地址区分。</desc>
+  <rect width="740" height="460" rx="18" fill="#f8fafc"/>
+  <rect x="20" y="19" width="700" height="205" rx="15" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="238" width="700" height="203" rx="15" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <g fill="none" stroke-width="2.4">
+    <path d="M184 118h292v19h76m-76 0v50h76" stroke="#2563eb"/>
+    <path d="M184 148h274v-33h94M184 177h342v30h26" stroke="#a16207" stroke-dasharray="6 4"/>
+    <path d="M184 348h370m-370 25h370M444 348v33m22-8v8M319 348v33m22-8v8M381 348v-43m20 68v-68" stroke="#047857"/>
+    <path d="M381 305h20" stroke="#047857"/>
+  </g>
+  <g fill="#047857">
+    <circle cx="319" cy="348" r="3.5"/><circle cx="341" cy="373" r="3.5"/><circle cx="444" cy="348" r="3.5"/>
+    <circle cx="466" cy="373" r="3.5"/><circle cx="381" cy="348" r="3.5"/><circle cx="401" cy="373" r="3.5"/>
+  </g>
+  <g fill="#fff" stroke-width="1.35">
+    <g stroke="#3b82f6"><rect x="45" y="104" width="139" height="90" rx="9"/><rect x="552" y="97" width="144" height="53" rx="9"/><rect x="552" y="161" width="144" height="53" rx="9"/></g>
+    <g stroke="#059669"><rect x="45" y="333" width="139" height="63" rx="9"/><rect x="271" y="381" width="117" height="42" rx="9"/><rect x="400" y="381" width="112" height="42" rx="9"/><rect x="554" y="333" width="142" height="63" rx="9"/></g>
+    <g stroke="#047857"><rect x="376" y="317" width="10" height="18" rx="2"/><rect x="396" y="317" width="10" height="18" rx="2"/></g>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+    <g font-size="22" font-weight="700"><text x="370" y="54">SPI：各目标靠独立片选，常共享时钟和数据</text><text x="370" y="274">I²C：SDA 与 SCL 共享，各目标靠地址区分</text></g>
+    <g font-size="17" font-weight="650">
+      <text x="115" y="154">SPI 控制器</text><text x="624" y="128">目标 A</text><text x="624" y="193">目标 B</text>
+      <text x="115" y="370">I²C 控制器</text><text x="329" y="408">目标 0x48</text><text x="456" y="408">目标 0x50</text><text x="625" y="361">其他目标</text>
+    </g>
+    <g font-size="14" fill="#334155">
+      <text x="316" y="108">SCLK / MOSI / MISO（合画）</text><text x="258" y="141" fill="#854d0e">CS0</text><text x="258" y="169" fill="#854d0e">CS1</text>
+      <text x="391" y="300">VDD</text><text x="473" y="329">两根线分别上拉</text><text x="229" y="342">SDA</text><text x="229" y="369">SCL</text><text x="625" y="383">地址需区分</text>
+    </g>
+  </g>
+</svg>

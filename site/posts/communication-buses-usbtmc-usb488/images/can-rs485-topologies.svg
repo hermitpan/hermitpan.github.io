@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 461" width="740" height="461" role="img" aria-labelledby="title desc">
+  <title id="title">高速 CAN 与两线 RS-485 的主干拓扑</title>
+  <desc id="desc">线性主干两端端接，中间节点用短支线接入。CAN 控制器做位仲裁；RS-485 的驱动使能和发送权由系统与上层协议管理。</desc>
+  <rect width="740" height="461" rx="18" fill="#f8fafc"/>
+  <rect x="20" y="19" width="700" height="201" rx="15" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="20" y="237" width="700" height="204" rx="15" fill="#fff7ed" stroke="#fdba74"/>
+  <g fill="none" stroke-width="2.1">
+    <g stroke="#2563eb">
+      <path d="M83 125h575M83 142h575M163 125v47m17-30v30m181-47v47m17-30v30m181-47v47m17-30v30"/>
+    </g>
+    <g stroke="#b45309">
+      <path d="M83 344h575M83 361h575M163 344v47m17-30v30m181-47v47m17-30v30m181-47v47m17-30v30"/>
+    </g>
+  </g>
+  <g fill="#2563eb">
+    <circle cx="163" cy="125" r="3"/><circle cx="180" cy="142" r="3"/><circle cx="361" cy="125" r="3"/>
+    <circle cx="378" cy="142" r="3"/><circle cx="559" cy="125" r="3"/><circle cx="576" cy="142" r="3"/>
+  </g>
+  <g fill="#b45309">
+    <circle cx="163" cy="344" r="3"/><circle cx="180" cy="361" r="3"/><circle cx="361" cy="344" r="3"/>
+    <circle cx="378" cy="361" r="3"/><circle cx="559" cy="344" r="3"/><circle cx="576" cy="361" r="3"/>
+  </g>
+  <g fill="#fff" stroke="#334155" stroke-width="1.35">
+    <rect x="77" y="125" width="12" height="17" rx="2"/><rect x="652" y="125" width="12" height="17" rx="2"/>
+    <rect x="77" y="344" width="12" height="17" rx="2"/><rect x="652" y="344" width="12" height="17" rx="2"/>
+  </g>
+  <g fill="#fff" stroke-width="1.35">
+    <g stroke="#3b82f6"><rect x="118" y="172" width="108" height="32" rx="7"/><rect x="316" y="172" width="108" height="32" rx="7"/><rect x="514" y="172" width="108" height="32" rx="7"/></g>
+    <g stroke="#d97706"><rect x="118" y="391" width="108" height="32" rx="7"/><rect x="316" y="391" width="108" height="32" rx="7"/><rect x="514" y="391" width="108" height="32" rx="7"/></g>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+    <g font-size="21" font-weight="700">
+      <text x="370" y="54">高速 CAN：多个节点可竞争，由硬件做位仲裁</text>
+      <text x="370" y="272">两线 RS-485：共享差分线，由上层协调发送权</text>
+    </g>
+    <g font-size="16">
+      <text x="83" y="105">端接</text><text x="658" y="105">端接</text><text x="370" y="105">CAN_H / CAN_L 主干</text>
+      <text x="83" y="325">端接</text><text x="658" y="325">端接</text><text x="370" y="325">差分对主干（核对极性）</text>
+      <text x="172" y="194">CAN 节点 A</text><text x="370" y="194">CAN 节点 B</text><text x="568" y="194">CAN 节点 C</text>
+      <text x="172" y="413">轮询端</text><text x="370" y="413">从设备 1</text><text x="568" y="413">从设备 2</text>
+    </g>
+    <text x="256" y="164" font-size="14" fill="#475569">短支线</text>
+    <text x="259" y="382" font-size="14" fill="#475569">查 DE 换向</text>
+  </g>
+</svg>

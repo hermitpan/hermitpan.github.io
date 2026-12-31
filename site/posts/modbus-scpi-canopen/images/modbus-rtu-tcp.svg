@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 458" width="740" height="458" role="img" aria-labelledby="title desc">
+  <title id="title">Modbus PDU 的 RTU 与 TCP 封装</title>
+  <desc id="desc">同一个读保持寄存器请求可用 TCP MBAP 或 RTU 站号及 CRC 封装。TCP 到 RTU 网关按 Unit ID 查下游站号，在串行侧排队发送。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker></defs>
+  <rect width="740" height="458" rx="18" fill="#f8fafc"/>
+  <rect x="192" y="59" width="356" height="56" rx="10" fill="#ede9fe" stroke="#a78bfa"/>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M318 115v17H188v27"/><path d="M420 115v17h132v27"/>
+    <path d="M196 361h88"/><path d="M456 361h88"/>
+  </g>
+  <g stroke-width="1.35">
+    <rect x="22" y="159" width="332" height="126" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="386" y="159" width="332" height="126" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="41" y="222" width="154" height="31" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
+    <rect x="195" y="222" width="140" height="31" rx="5" fill="#ede9fe" stroke="#a78bfa"/>
+    <rect x="407" y="222" width="70" height="31" rx="5" fill="#d1fae5" stroke="#6ee7b7"/>
+    <rect x="477" y="222" width="151" height="31" rx="5" fill="#ede9fe" stroke="#a78bfa"/>
+    <rect x="628" y="222" width="69" height="31" rx="5" fill="#d1fae5" stroke="#6ee7b7"/>
+    <rect x="28" y="335" width="168" height="52" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+    <rect x="284" y="335" width="172" height="52" rx="9" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="544" y="335" width="168" height="52" rx="9" fill="#d1fae5" stroke="#6ee7b7"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="370" y="36" font-size="23" font-weight="700">一个 Modbus 请求，两种 ADU 封装</text>
+    <g font-size="19" font-weight="650">
+      <text x="370" y="84">同一条 PDU：03 00 00 00 02</text>
+      <text x="188" y="189">TCP：按 MBAP Length 解帧</text><text x="552" y="189">RTU：按总线空闲时间定界</text>
+      <text x="112" y="368">TCP 客户端</text><text x="370" y="368">TCP–RTU 网关</text><text x="628" y="368">RS-485 站点</text>
+    </g>
+    <g font-size="15" fill="#334155">
+      <text x="370" y="105">读保持寄存器 · 起始偏移 0 · 读取 2 个字</text>
+      <text x="118" y="243">MBAP 7 字节</text><text x="265" y="243">PDU</text>
+      <text x="442" y="243">站号</text><text x="552" y="243">PDU</text><text x="662" y="243">CRC</text>
+      <text x="188" y="273">注意拆包、粘包和事务号</text><text x="552" y="273">检查 CRC、静默时间和 DE</text>
+      <text x="240" y="353" font-size="13">TCP/IP</text><text x="500" y="353" font-size="13">串行总线</text>
+      <text x="370" y="427">网关示例：Unit ID 1 → RTU 站号 1；多个 TCP 客户端仍可能在串行侧排队</text>
+    </g>
+  </g>
+</svg>

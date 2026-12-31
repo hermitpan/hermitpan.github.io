@@ -25,9 +25,46 @@ search.hidden = false;
 
 const toggle = sidebar.querySelector('[data-docs-toggle]');
 const groups = sidebar.querySelector('[data-docs-groups]');
+const currentArticle = groups.querySelector('[aria-current="page"]');
+const desktopScrollKey = 'docs-nav-scroll';
+
+function revealCurrentArticle() {
+  if (!currentArticle || !groups.clientHeight || !currentArticle.getClientRects().length) return;
+
+  const top = groups.getBoundingClientRect().top + groups.clientTop;
+  const bottom = top + groups.clientHeight;
+  const item = currentArticle.getBoundingClientRect();
+  if (item.top >= top && item.bottom <= bottom) return;
+
+  groups.scrollTop += item.top - top - (groups.clientHeight - item.height) / 2;
+}
+
+const compactLayout = () => getComputedStyle(toggle).display !== 'none';
+
 groups.dataset.collapsed = '';
 toggle.addEventListener('click', () => {
   const collapsed = groups.toggleAttribute('data-collapsed');
   toggle.setAttribute('aria-expanded', String(!collapsed));
+  if (!collapsed) revealCurrentArticle();
 });
 toggle.hidden = false;
+
+requestAnimationFrame(() => {
+  if (currentArticle && !compactLayout()) {
+    try {
+      groups.scrollTop = Number(sessionStorage.getItem(desktopScrollKey)) || 0;
+    } catch {}
+  }
+  revealCurrentArticle();
+});
+
+window.addEventListener('pagehide', () => {
+  if (compactLayout()) return;
+  try {
+    sessionStorage.setItem(desktopScrollKey, String(groups.scrollTop));
+  } catch {}
+});
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) revealCurrentArticle();
+});

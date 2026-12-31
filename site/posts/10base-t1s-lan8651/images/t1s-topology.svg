@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" role="img" aria-labelledby="title desc">
+  <title id="title">LAN8651 双节点拓扑</title>
+  <desc id="desc">ARM Linux 与 STM32 各用板内 SPI 接 LAN8651，两块 LAN8651 位于同一半双工单对双绞线的两端。Linux 是 PLCA ID 0，STM32 是 ID 1。</desc>
+  <rect width="760" height="466" rx="24" fill="#f0f5fa"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#152c45">
+    <text x="28" y="38" font-size="23" font-weight="700">两端各自运行网络栈</text>
+    <text x="732" y="38" font-size="15" fill="#466178" text-anchor="end">10BASE-T1S / 10 Mb/s / 半双工</text>
+    <rect x="24" y="58" width="344" height="286" rx="16" fill="#fff" stroke="#bccfe4"/>
+    <rect x="392" y="58" width="344" height="286" rx="16" fill="#fff" stroke="#b6d9d2"/>
+    <path d="M44 302H716" stroke="#523c96" stroke-width="3"/>
+    <path d="M44 316H716" stroke="#523c96" stroke-width="3"/>
+    <g fill="none" stroke="#523c96" stroke-width="2.5">
+      <path d="M44 302v3l-4 2 8 4-4 2v3m672-14v3l-4 2 8 4-4 2v3"/>
+      <path d="M154 259v43m16-43v57m420-57v43m16-43v57"/>
+    </g>
+    <rect x="72" y="80" width="238" height="78" rx="12" fill="#143d65"/>
+    <rect x="450" y="80" width="238" height="78" rx="12" fill="#126357"/>
+    <path d="M162 158v47m436-47v47" stroke="#68869d" stroke-width="2"/>
+    <path d="M156 166l6-8 6 8m-12 31 6 8 6-8m424-31 6-8 6 8m-12 31 6 8 6-8" fill="none" stroke="#68869d" stroke-width="2"/>
+    <rect x="72" y="205" width="238" height="58" rx="12" fill="#e2eefb"/>
+    <rect x="450" y="205" width="238" height="58" rx="12" fill="#dff3ee"/>
+    <g fill="#fff" font-size="22" font-weight="700">
+      <text x="88" y="111">ARM Linux</text><text x="466" y="111">STM32 · Zephyr</text>
+    </g>
+    <g font-size="16" fill="#eaf4ff">
+      <text x="88" y="138">192.0.2.10 · 控制端</text><text x="466" y="138">192.0.2.20 · 外接 LED</text>
+    </g>
+    <g font-size="16" fill="#466178">
+      <text x="176" y="187">SPI0 + IRQ</text><text x="612" y="187">SPI1 + IRQ</text>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="88" y="230">LAN8651</text><text x="466" y="230">LAN8651</text>
+    </g>
+    <g font-size="15">
+      <text x="88" y="250">ID 0 · 协调器</text><text x="466" y="250">ID 1 · 跟随节点</text>
+    </g>
+    <rect x="24" y="361" width="712" height="79" rx="13" fill="#e9e3f7"/>
+    <text x="380" y="394" text-anchor="middle" fill="#3e2c77" font-size="19" font-weight="700">同一根单对双绞线 · 两端端接</text>
+    <text x="380" y="420" text-anchor="middle" fill="#3e2c77" font-size="15">TRX+ 对 TRX+，TRX− 对 TRX−；两块板各自供电</text>
+  </g>
+</svg>

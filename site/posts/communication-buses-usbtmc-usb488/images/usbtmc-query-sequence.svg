@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" width="740" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">USBTMC 查询的读写时序与 USB488 状态</title>
+  <desc id="desc">主机在 EP0 查能力，依次通过 Bulk-OUT 写查询、提交独立的读请求；主机调度 Bulk-IN 接收对应标签的响应。USB488 可以另有 Interrupt-IN 状态通知。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="context-stroke"/>
+    </marker>
+  </defs>
+  <rect width="740" height="470" rx="18" fill="#f8fafc"/>
+  <rect x="39" y="58" width="188" height="40" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <rect x="513" y="58" width="188" height="40" rx="9" fill="#ccfbf1" stroke="#5eead4"/>
+  <rect x="34" y="427" width="672" height="27" rx="8" fill="#e2e8f0"/>
+  <g stroke="#94a3b8" stroke-width="1.65" fill="none"><path d="M133 98v315m474-315v315"/></g>
+  <g fill="none" stroke-width="2.3" marker-end="url(#arrow)">
+    <path d="M133 141h474" stroke="#7044a9" stroke-dasharray="6 4"/>
+    <path d="M133 203h474" stroke="#2563eb"/>
+    <path d="M133 264h474" stroke="#2563eb"/>
+    <path d="M607 333H133" stroke="#047857"/>
+    <path d="M607 396H133" stroke="#7044a9" stroke-dasharray="6 4"/>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+    <text x="370" y="36" font-size="22" font-weight="700">仪器查询：写命令 ≠ 请求读回</text>
+    <g font-size="18" font-weight="650"><text x="133" y="84">USB 主机</text><text x="607" y="84">USBTMC 仪器</text></g>
+    <g font-size="16" font-weight="650">
+      <text x="370" y="132" fill="#5b3685">EP0 · GET_CAPABILITIES</text>
+      <text x="370" y="193" fill="#1e40af">Bulk-OUT · DEV_DEP_MSG_OUT</text>
+      <text x="370" y="254" fill="#1e40af">Bulk-OUT · REQUEST_DEV_DEP_MSG_IN</text>
+      <text x="370" y="322" fill="#065f46">Bulk-IN · DEV_DEP_MSG_IN</text>
+      <text x="370" y="385" fill="#5b3685">Interrupt-IN · USB488 状态通知（按能力）</text>
+    </g>
+    <g font-size="14" fill="#334155">
+      <text x="370" y="163">先读是否支持终止字符、USB488 等能力</text>
+      <text x="370" y="223">示例：bTag=17，载荷 *IDN? + LF，EOM=1</text>
+      <text x="370" y="285">示例：bTag=18，请求最多返回 256 字节</text>
+      <text x="370" y="354">bTag=18；长度按头部取，EOM 表示消息结尾</text>
+      <text x="370" y="446">IN 表示设备到主机；仍由主机发起和调度，不是设备抢占总线</text>
+    </g>
+  </g>
+</svg>

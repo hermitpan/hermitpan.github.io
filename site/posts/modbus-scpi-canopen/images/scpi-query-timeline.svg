@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 448" width="740" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">SCPI 查询和仪器状态时序</title>
+  <desc id="desc">控制程序发送查询，仪器解析并把响应置入输出队列。控制程序完整读出后才继续下一条查询。传输、仪器完成和应用读完是三个测点。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="context-stroke"/></marker></defs>
+  <rect width="740" height="448" rx="18" fill="#f8fafc"/>
+  <rect x="34" y="57" width="202" height="42" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <rect x="502" y="57" width="202" height="42" rx="9" fill="#ccfbf1" stroke="#5eead4"/>
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none"><path d="M135 99v294m468-294v294"/></g>
+  <g stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <path d="M135 149h468" stroke="#2563eb"/>
+    <path d="M603 167v52" stroke="#0f766e"/>
+    <path d="M603 280H135" stroke="#0f766e"/>
+    <path d="M135 299v61" stroke="#2563eb"/>
+  </g>
+  <rect x="484" y="219" width="220" height="43" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <rect x="34" y="360" width="202" height="39" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="370" y="36" font-size="23" font-weight="700">SCPI：写入成功，仍要把查询结果读完</text>
+    <g font-size="19" font-weight="650">
+      <text x="135" y="84">控制程序</text><text x="603" y="84">仪器</text>
+      <text x="370" y="138" fill="#1e40af">发查询，例如 *IDN?</text>
+      <text x="594" y="246">结果进入输出队列</text>
+      <text x="370" y="270" fill="#115e59">返回文本或二进制块</text>
+      <text x="135" y="386">下一次查询</text>
+    </g>
+    <g font-size="15" fill="#334155">
+      <text x="531" y="190">解析 / 执行</text>
+      <text x="348" y="320">按结束符或长度读完整响应</text>
+      <text x="370" y="427">三个测点：命令写完 → 仪器结果就绪 → 程序读完响应</text>
+    </g>
+  </g>
+</svg>

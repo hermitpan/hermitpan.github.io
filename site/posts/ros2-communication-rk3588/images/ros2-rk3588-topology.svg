@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="438" viewBox="0 0 740 438" role="img" aria-labelledby="title description">
+  <title id="title">RK3588 与工作站的 ROS 2 逻辑拓扑</title>
+  <desc id="description">同一 ROS 域内，一个 RK3588 发布端可以同时向本地诊断端和工作站订阅端发布同一个话题。跨机流量经过交换机，交换机不是消息代理。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#0e7490"/>
+    </marker>
+  </defs>
+  <rect width="740" height="438" rx="18" fill="#f8fafc"/>
+  <rect x="24" y="71" width="311" height="299" rx="13" fill="#ecfeff" stroke="#67b5c7"/>
+  <rect x="453" y="71" width="263" height="299" rx="13" fill="#eef2ff" stroke="#969de7"/>
+  <g stroke="#0e7490" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M309 181H475"/>
+    <path d="M180 224v48"/>
+  </g>
+  <g stroke-width="1.25">
+    <rect x="48" y="135" width="261" height="89" rx="10" fill="#c8f3ec" stroke="#0f766e"/>
+    <rect x="48" y="272" width="261" height="75" rx="10" fill="#fff" stroke="#67b5c7"/>
+    <rect x="475" y="135" width="218" height="89" rx="10" fill="#dfe6ff" stroke="#6366a9"/>
+    <rect x="356" y="167" width="76" height="28" rx="6" fill="#fff" stroke="#0e7490"/>
+    <rect x="24" y="385" width="692" height="34" rx="9" fill="#dce9f3"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <g font-size="23" font-weight="700">
+      <text x="370" y="44">同一个话题，可以在板内和跨机同时订阅</text>
+      <text x="180" y="108">RK3588 开发板</text>
+      <text x="584" y="108">Linux 工作站</text>
+    </g>
+    <g font-size="20" font-weight="650">
+      <text x="178" y="171">遥测发布端</text>
+      <text x="178" y="303">可选的板内诊断端</text>
+      <text x="584" y="171">远端订阅端</text>
+    </g>
+    <g font-size="16">
+      <text x="178" y="201">/lab/telemetry · UInt64</text>
+      <text x="249" y="254">板内数据</text>
+      <text x="178" y="328">订阅同一个话题</text>
+      <text x="584" y="201">回调接收序号</text>
+      <text x="394" y="186" font-size="14">交换机</text>
+      <text x="394" y="219" font-size="14">有线以太网</text>
+      <text x="370" y="408">两端使用 ROS_DOMAIN_ID=42 · 话题名与类型一致，端点 QoS 兼容</text>
+    </g>
+  </g>
+</svg>

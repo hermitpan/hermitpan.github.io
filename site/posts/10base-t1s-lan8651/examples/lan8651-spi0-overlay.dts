@@ -1,0 +1,30 @@
+/dts-v1/;
+/plugin/;
+
+&gpio {
+	t1s_irq_pins: t1s-irq-pins {
+		brcm,pins = <17>;
+		brcm,function = <0>;
+	};
+};
+
+&spi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	ethernet@0 {
+		compatible = "microchip,lan8651", "microchip,lan8650";
+		reg = <0>;
+		spi-max-frequency = <15000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&t1s_irq_pins>;
+		interrupt-parent = <&gpio>;
+		interrupts = <17 2>;
+		local-mac-address = [02 00 00 00 00 10];
+	};
+};
+
+&spidev0 {
+	status = "disabled";
+};

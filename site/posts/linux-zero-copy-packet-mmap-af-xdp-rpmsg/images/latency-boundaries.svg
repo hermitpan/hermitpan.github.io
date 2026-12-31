@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="306" viewBox="0 0 780 306" role="img" aria-labelledby="title desc">
+  <title id="title">一次请求的两种时延口径</title>
+  <desc id="desc">t0、t1、t3 由发起端单调时钟记录，t2 表示对端阶段。往返时间从实际提交前到有效回执，业务时延从计划释放到同一个有效回执。</desc>
+  <rect width="780" height="306" rx="18" fill="#f4f7fb"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#0f172a">
+    <text x="390" y="36" font-size="22" font-weight="700">测量时延，要说清楚从哪儿开始计时</text>
+    <rect x="40" y="55" width="700" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M118 111H677M668 105L678 111L668 117" stroke="#64748b" stroke-width="2" fill="none"/>
+    <g fill="#1d4ed8">
+      <circle cx="118" cy="111" r="5"/><circle cx="284" cy="111" r="5"/><circle cx="650" cy="111" r="5"/>
+    </g>
+    <rect x="396" y="98" width="152" height="26" rx="7" fill="#f5f3ff" stroke="#a78bfa" stroke-dasharray="4 3"/>
+    <g font-size="15" font-weight="650">
+      <text x="118" y="91">t0 · 计划释放</text>
+      <text x="284" y="91">t1 · 提交前</text>
+      <text x="472" y="116" fill="#5b21b6">t2 · 对端处理</text>
+      <text x="650" y="91">t3 · 回执有效</text>
+    </g>
+    <g fill="#475569" font-size="12">
+      <text x="201" y="144">释放延迟与提交前等待</text>
+      <text x="472" y="144">含请求、对端执行及回程</text>
+    </g>
+    <path d="M284 178V190H650V178" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+    <text x="467" y="213" font-size="16" font-weight="700" fill="#1d4ed8">RTT = t3 − t1</text>
+    <path d="M118 226V238H650V226" stroke="#047857" stroke-width="2.5" fill="none"/>
+    <text x="384" y="261" font-size="16" font-weight="700" fill="#065f46">计划到交付 = t3 − t0</text>
+    <text x="390" y="286" font-size="13" fill="#475569">t0、t1、t3 取自同一端时钟；对端时钟未经同步不能直接参与相减</text>
+  </g>
+</svg>

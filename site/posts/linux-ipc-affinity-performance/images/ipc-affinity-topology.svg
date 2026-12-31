@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 454" width="740" height="454" role="img" aria-labelledby="title desc">
+  <title id="title">IPC 绑核的三组对照</title>
+  <desc id="desc">同一逻辑 CPU 上考察切换和等待；同类两个 CPU 考察并行及缓存传递；跨簇再考察容量、频率和互连差异，不假设固定的核编号。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="context-stroke"/></marker></defs>
+  <rect width="740" height="454" rx="18" fill="#f8fafc"/>
+  <g stroke-width="1.3">
+    <rect x="23" y="59" width="694" height="101" rx="13" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="23" y="173" width="694" height="101" rx="13" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="23" y="287" width="694" height="101" rx="13" fill="#faf5ff" stroke="#c4b5fd"/>
+    <rect x="263" y="96" width="381" height="38" rx="8" fill="#fff" stroke="#3b82f6"/>
+    <rect x="263" y="210" width="157" height="38" rx="8" fill="#fff" stroke="#059669"/><rect x="487" y="210" width="157" height="38" rx="8" fill="#fff" stroke="#059669"/>
+    <rect x="263" y="324" width="157" height="38" rx="8" fill="#fff" stroke="#8b5cf6"/><rect x="487" y="324" width="157" height="38" rx="8" fill="#fff" stroke="#8b5cf6"/>
+  </g>
+  <g fill="none" stroke-width="2.1" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M420 229h67" stroke="#047857"/><path d="M420 343h67" stroke="#7044a9"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="370" y="36" font-size="22" font-weight="700">绑核对照：一次只改进程放在哪些 CPU</text>
+    <g font-size="20" font-weight="650">
+      <text x="139" y="104">同一逻辑 CPU</text><text x="139" y="218">同类两个 CPU</text><text x="139" y="332">跨簇 / 不同容量</text>
+    </g>
+    <g font-size="16" font-weight="650">
+      <text x="453" y="121">生产者和消费者轮流上核</text>
+      <text x="341" y="235">生产者 · CPU A</text><text x="566" y="235">消费者 · CPU B</text>
+      <text x="341" y="349">生产者 · 簇 A</text><text x="566" y="349">消费者 · 簇 B</text>
+    </g>
+    <g font-size="14" fill="#334155">
+      <text x="139" y="130">关注队列与切换</text><text x="139" y="244">关注唤醒与缓存行</text><text x="139" y="358">关注频率与互连</text>
+      <text x="370" y="426">同样的消息、样本数和背景负载；异构场景再交换两端角色</text>
+    </g>
+  </g>
+</svg>
