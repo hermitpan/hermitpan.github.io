@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="410" viewBox="0 0 780 410" role="img" aria-labelledby="title desc">
+  <title id="title">AF_XDP 的三条接收路径</title>
+  <desc id="desc">通用 XDP 在构造 skb 后运行，原生 XDP 在驱动中运行。这两种拷贝路径都把载荷复制到 UMEM。原生零拷贝则由网卡 DMA 直写 UMEM，驱动中的 XDP 程序检查同一缓冲，经 RX 环交付描述符。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#334155"/>
+    </marker>
+    <marker id="copy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="780" height="410" rx="18" fill="#f4f7fb"/>
+  <g font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="390" y="35" font-size="22" font-weight="700">同一条被重定向的 RX 流，三种交付路径</text>
+    <rect x="20" y="53" width="740" height="106" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="20" y="167" width="740" height="106" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="20" y="281" width="740" height="106" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <g font-size="18" font-weight="700">
+      <text x="390" y="79">通用 + copy</text>
+      <text x="390" y="193">原生 + copy</text>
+      <text x="390" y="307">原生 + zero-copy</text>
+    </g>
+    <g fill="#fff" stroke="#2563eb">
+      <rect x="43" y="98" width="83" height="45" rx="7"/>
+      <rect x="202" y="98" width="192" height="45" rx="7"/>
+      <rect x="499" y="98" width="99" height="45" rx="7"/>
+      <rect x="657" y="98" width="83" height="45" rx="7"/>
+      <rect x="43" y="212" width="83" height="45" rx="7"/>
+      <rect x="202" y="212" width="192" height="45" rx="7"/>
+      <rect x="499" y="212" width="99" height="45" rx="7"/>
+      <rect x="657" y="212" width="83" height="45" rx="7"/>
+    </g>
+    <g fill="#fff" stroke="#047857">
+      <rect x="43" y="326" width="83" height="45" rx="7"/>
+      <rect x="250" y="326" width="229" height="45" rx="7"/>
+      <rect x="657" y="326" width="83" height="45" rx="7"/>
+    </g>
+    <g font-size="15">
+      <text x="84" y="126">网卡</text><text x="298" y="126">构造 skb → 通用 XDP</text><text x="548" y="126">UMEM</text><text x="698" y="126">应用</text>
+      <text x="84" y="240">网卡</text><text x="298" y="240">驱动缓冲 → 原生 XDP</text><text x="548" y="240">UMEM</text><text x="698" y="240">应用</text>
+      <text x="84" y="354">网卡</text><text x="365" y="354">UMEM（原生 XDP 检查）</text><text x="698" y="354">应用</text>
+    </g>
+    <g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M126 121H199"/><path d="M598 121H654"/>
+      <path d="M126 235H199"/><path d="M598 235H654"/>
+      <path d="M126 349H247"/><path d="M479 349H654" stroke-dasharray="5 4"/>
+    </g>
+    <g stroke="#b45309" stroke-width="2" marker-end="url(#copy)">
+      <path d="M394 121H496"/><path d="M394 235H496"/>
+    </g>
+    <g font-size="12" fill="#334155">
+      <text x="164" y="111">DMA</text><text x="627" y="111">就地读</text>
+      <text x="164" y="225">DMA</text><text x="627" y="225">就地读</text>
+      <text x="188" y="339">DMA 直写</text><text x="568" y="339">RX 环交描述符</text>
+    </g>
+    <g font-size="12" font-weight="700" fill="#92400e">
+      <text x="446" y="111">复制载荷</text><text x="446" y="225">复制载荷</text>
+    </g>
+  </g>
+</svg>
