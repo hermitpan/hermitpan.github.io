@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 466" role="img" aria-labelledby="title desc">
+  <title id="title">STM32G4 的采样控制与独立保护路径</title>
+  <desc id="desc">蓝色路径从定时器触发 ADC，采样结果交给 CPU，CPU 更新定时器，PWM 经外部驱动到功率级。传感器反馈经过片内运放，也可进比较器；橙色路径从比较器直达定时器故障输入。</desc>
+  <defs>
+    <marker id="control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#086277"/>
+    </marker>
+    <marker id="fault" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a14715"/>
+    </marker>
+  </defs>
+  <rect width="800" height="466" rx="18" fill="#f5f8fc"/>
+  <rect x="20" y="58" width="556" height="350" rx="12" fill="#fff" stroke="#99b0c5" stroke-dasharray="5 5"/>
+  <rect x="593" y="58" width="187" height="350" rx="12" fill="#fff" stroke="#99b0c5" stroke-dasharray="5 5"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" fill="#172d40">
+    <text x="24" y="38" font-size="23" font-weight="700">STM32G4：定相控制与过限关断</text>
+    <g font-size="16" font-weight="700">
+      <text x="36" y="84">MCU 片内</text>
+      <text x="608" y="84">板上外部电路</text>
+    </g>
+    <g fill="#e6f4f6" stroke="#72aab5">
+      <rect x="46" y="123" width="130" height="53" rx="8"/>
+      <rect x="222" y="123" width="100" height="53" rx="8"/>
+      <rect x="414" y="123" width="130" height="53" rx="8"/>
+      <rect x="222" y="237" width="100" height="54" rx="8"/>
+    </g>
+    <g fill="#edf2f8" stroke="#9ab0c5">
+      <rect x="636" y="104" width="133" height="50" rx="8"/>
+      <rect x="636" y="197" width="133" height="50" rx="8"/>
+      <rect x="636" y="294" width="133" height="50" rx="8"/>
+    </g>
+    <g fill="#fff0e4" stroke="#d59b79">
+      <rect x="42" y="306" width="126" height="52" rx="8"/>
+      <rect x="414" y="304" width="130" height="54" rx="8"/>
+    </g>
+    <g font-size="16" font-weight="650" text-anchor="middle">
+      <text x="111" y="155">CPU 控制算法</text>
+      <text x="272" y="155">ADC</text>
+      <text x="479" y="145">PWM 定时器</text>
+      <text x="479" y="165" font-size="11.5">TIM1/TIM8 或 HRTIM</text>
+      <text x="272" y="270">运放 / PGA</text>
+      <text x="702" y="135">栅极驱动器</text>
+      <text x="702" y="228">功率级 / 负载</text>
+      <text x="702" y="324">传感与调理</text>
+      <text x="105" y="337">片内 DAC</text>
+      <text x="479" y="337">比较器</text>
+    </g>
+    <g fill="none" stroke="#086277" stroke-width="2.25" marker-end="url(#control)">
+      <path d="M111 123V101H479V123"/>
+      <path d="M414 150H323"/>
+      <path d="M222 150H177"/>
+      <path d="M272 237V177"/>
+      <path d="M544 142H636"/>
+      <path d="M702 154V196"/>
+      <path d="M702 247V293"/>
+      <path d="M636 319H602V264H323"/>
+    </g>
+    <g fill="none" stroke="#a14715" stroke-width="2.4" marker-end="url(#fault)">
+      <path d="M168 332H414"/>
+      <path d="M548 264V288H479V304"/>
+      <path d="M414 315H366V188H458V177"/>
+    </g>
+    <g font-size="13">
+      <g fill="#086277">
+        <text x="260" y="96">写入下一次比较值</text>
+        <text x="368" y="143" text-anchor="middle">定相触发</text>
+        <text x="198" y="143" text-anchor="middle">结果</text>
+        <text x="570" y="134">PWM</text>
+        <text x="714" y="276">反馈</text>
+        <text x="485" y="255">模拟反馈</text>
+      </g>
+      <g fill="#a14715">
+        <text x="377" y="211">故障输入</text>
+        <text x="282" y="326" text-anchor="middle">过限阈值</text>
+      </g>
+    </g>
+    <text x="36" y="388" font-size="14" fill="#38556c">测点：PWM 引脚、ADC 触发相位、故障输入到 PWM 安全电平的延迟</text>
+    <g font-size="15">
+      <path d="M38 434H75" stroke="#086277" stroke-width="2.25" marker-end="url(#control)"/>
+      <text x="86" y="439">采样与控制</text>
+      <path d="M208 434H245" stroke="#a14715" stroke-width="2.4" marker-end="url(#fault)"/>
+      <text x="256" y="439">阈值与硬件关断，不依赖 CPU 执行</text>
+    </g>
+  </g>
+</svg>
